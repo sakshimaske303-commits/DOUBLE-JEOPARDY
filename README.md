@@ -20,7 +20,7 @@
 
 ---
 
-DOUBLE JEOPARDY looks at two threats to low islands together: the sea rising, and the reefs and mangroves that hold it back weakening. It measures both across 5 island groups in 3 ocean basins (Maldives, Lakshadweep, Seychelles, Fiji, Canary Islands), tests each ecosystem separately, and checks how much the results move when the height data, or the way exposure is counted, changes.
+DOUBLE JEOPARDY asks whether the coastal building rules of five island jurisdictions in 3 ocean basins (Maldives, Lakshadweep, Seychelles, Fiji, Canary Islands) are drawn where the low-lying buildings and land actually are, and sets that design fit next to each government's hand-coded policy density and intensity. Underneath sit the two threats in the title, the sea rising and the reefs and mangroves that shelter the islands under stress: how many people live at or below 1 m, how much that number moves with the height data, and how reef heat stress and mangrove extent have changed, each ecosystem tested separately.
 
 ---
 
@@ -122,8 +122,11 @@ DOUBLE_JEOPARDY/
 │   ├── DJ_Research_Paper.md / .pdf  # Formal academic research paper
 │   ├── DJ_Executive_Summary.md / .pdf
 │   ├── DJ_Development_Log.md / .pdf # Full technical development log
-│   └── DJ_Policy_Brief.md / .pdf    # Two-page brief for practitioners
+│   ├── DJ_Policy_Brief.md / .pdf    # Two-page brief for practitioners
+│   └── DJ_Declarations.md / .pdf    # Highlights, contributions, licences, AI assistance
 ├── scripts/                         # All analysis code, grouped by pipeline stage
+│   ├── run_all.py                   # Runs the whole pipeline in order
+│   ├── common/                      # Shared helpers, incl. dem_sampling.py (one elevation rule for every island)
 │   ├── acquisition/                 # download_*.py + auth_sentinelhub.py: raw data pulled from source APIs
 │   ├── processing/                  # clean_*.py, filter_*.py, normalize_*.py, precompute_*.py: raw to analysis-ready
 │   ├── analysis/                    # population_weighted_exposure.py, governance_correlation_test.py,
@@ -139,15 +142,17 @@ DOUBLE_JEOPARDY/
 │   └── static/                      # Interactive map exports, built in Python (folium) (served via GitHub Pages)
 ├── data/                            # Processed datasets across 5 islands, 11+ categories
 │   ├── settlements/, ecosystem_buffers/, terrain/ (incl. deltadtm/), population/
-│   ├── boundaries/, boundaries_v2/, mangroves/, coral_bleaching/
-│   ├── settlement_encroachment/
+│   ├── boundaries/, boundaries_v2/, mangroves/, coral_bleaching/ (+ _v2, _v3)
+│   ├── settlement_encroachment/, settlement_elevations_full/, cyclone_tracks/,
+│   │   satellite_damage_proxy/, regime/
 │   ├── policy_coding/               # Hand-coded coastal rules and timeline, with codebook and sources
 │   └── buildings/                   # Overture building points (not committed; rebuilt by the scripts)
 ├── outputs/
-│   └── plots/                       # Publication quality static figures for the Research Paper
-│       └── interactive/             # Plotly interactive HTML charts (compound vulnerability score,
-│                                     #  coral thermal stress trends, weighting sensitivity curve,
-│                                     #  setback coverage curve)
+│   ├── plots/                       # Publication quality static figures for the Research Paper
+│   │   └── interactive/             # Plotly interactive HTML charts (compound vulnerability score,
+│   │                                 #  coral thermal stress trends, weighting sensitivity curve,
+│   │                                 #  setback coverage curve)
+│   └── proof_screenshots/           # QGIS and VS Code screenshots of key checks
 ├── README.md
 ├── LICENSE
 ├── CITATION.cff
