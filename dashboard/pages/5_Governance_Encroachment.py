@@ -26,10 +26,10 @@ st.markdown(
 st.markdown("---")
 
 st.markdown("""
-Coverage is measured the same way for every island group: the share of the zone within 10 km of the
+I measured coverage the same way for every island group. It is the share of the zone within 10 km of the
 coastline that lies inside a protected area in the World Database on Protected Areas (June 2026), with
-overlapping sites merged so no area is counted twice. Lakshadweep has no record in the WDPA extract and is
-left out of the comparison rather than set to zero.
+overlapping sites merged so nothing is counted twice. Lakshadweep has no record in the WDPA extract, so I left
+it out of the comparison instead of setting it to zero.
 """)
 
 tab1, tab_sb, tab_pol, tab2 = st.tabs(["Protection and Risk (H3)", "Coastal Setbacks", "Policy Comparison", "Built-up Change (supplementary)"])
@@ -56,12 +56,12 @@ with tab1:
     st.warning(f"""
     **Protection does not track risk in this sample.** Coverage ranges from {pct(R['protected']['maldives'])} of the
     coastal zone in the Maldives to {pct(R['protected']['seychelles'])} in Seychelles, and is unrelated to the
-    compound score (r = {G['r']:.2f}). With four island groups this is a description, not a test: removing
+    compound score (r = {G['r']:.2f}). With four island groups this is a description, not a test. Removing
     Seychelles alone moves r to {G['loo_no_sey']:.2f}.
 
-    **What changed from the first version:** it reported r = 0.965, p = 0.035. Overlapping protected areas had been
-    counted twice and coverage was divided by land area, which for small islands with large marine reserves gives
-    ratios far above 1. Measured as a share of the coastal zone, the relationship disappears.
+    **What changed from the first version.** My first version reported r = 0.965, p = 0.035. I had counted overlapping
+    protected areas twice and divided coverage by land area, which gives ratios far above 1 for small islands with
+    large marine reserves. Measured as a share of the coastal zone, the relationship disappears.
     """)
 
     st.markdown("##### Coverage and instruments")
@@ -77,7 +77,7 @@ with tab1:
 
     fig6_path = os.path.join(FIGURES_DIR, "fig6_governance_alignment.png")
     if os.path.exists(fig6_path):
-        st.markdown("##### Figure 7 — As it appears in the Research Paper")
+        st.markdown("##### Figure 7, as it appears in the Research Paper")
         show_image(fig6_path)
 
 with tab_sb:
@@ -85,9 +85,9 @@ with tab_sb:
     st.markdown("### Is the Building Rule Drawn Where the Low-Lying Buildings Are?")
     st.markdown("""
     A setback is the one coastal rule that decides where people may build. For about 1.35 million building
-    footprints (Overture Maps, release 2026-08-19.0), the bare-earth elevation (DeltaDTM) and the distance to the
-    shoreline were compared with the setback written in national law. The question is whether the rule is drawn
-    where the buildings at or below 1 m stand. Many buildings predate the rules, so this measures the design of the
+    footprints (Overture Maps, release 2026-08-19.0), I compared the bare-earth elevation (DeltaDTM) and the distance
+    to the shoreline with the setback written in national law. The question is whether the rule is drawn where the
+    buildings at or below 1 m stand. Many buildings are older than the rules, so this measures the design of the
     rule (its fit to the low land), not compliance.
     """)
     if SB is None:
@@ -135,12 +135,12 @@ with tab_sb:
 
         mal = SB.loc[("Maldives", "all")]
         st.warning(f"""
-        **On the tropical islands a distance rule cannot follow the low land.** The low buildings stand a median
+        **On the tropical islands a distance rule cannot follow the low land.** The median low building stands
         {SB.loc[('Lakshadweep', 'all'), 'low_median_dist_m']:.0f}–{SB.loc[('Seychelles', 'all'), 'low_median_dist_m']:.0f} m
-        from the shore, well behind a 20 m or 25 m line, and the same 20 m width covers about the same share with a rule
+        from the shore, well behind a 20 m or 25 m line. The same 20 m width covers about the same share with a rule
         (Lakshadweep {SB.loc[('Lakshadweep', 'all'), 'low_within_20m_pct']:.1f}%) as without one (Maldives
         {SB.loc[('Maldives', 'all'), 'low_within_20m_pct']:.1f}%, Fiji {SB.loc[('Fiji', 'all'), 'low_within_20m_pct']:.1f}%).
-        The Canary Islands differ in geography: their {int(SB.loc[('Canary Islands', 'all'), 'low_buildings'])} low buildings are
+        The Canary Islands differ in geography. Their {int(SB.loc[('Canary Islands', 'all'), 'low_buildings'])} low buildings are
         a thin beachfront and port strip, and Spain's 100 m rule covers {100 - SB.loc[('Canary Islands', 'all'), 'low_outside_every_setback_pct']:.0f}% of them.
         Even a 100 m rule would cover only about half of the low buildings in the Maldives, because on an atoll low land
         is most of the island ({mal['low_pct']:.1f}% of all Maldivian buildings are at or below 1 m). Rules written in
@@ -151,9 +151,9 @@ with tab_sb:
     if LAND is not None:
         st.markdown("##### Low land rather than buildings")
         st.markdown("""
-        A setback decides where new buildings may go, so the land it covers matters more than today's buildings, many of
-        which predate the rules. A regular grid (30 m on the atolls and Seychelles, 60 m on Fiji and the Canary Islands)
-        gives the share of land at or below 1 m within each width.
+        A setback decides where new buildings may go. So the land it covers matters more than today's buildings, many of
+        which are older than the rules. I used a regular grid (30 m on the atolls and Seychelles, 60 m on Fiji and the Canary
+        Islands) to get the share of land at or below 1 m within each width.
         """)
         L = LAND[LAND["variant"] == "all_low_land"]
         lrows = [f"| {r['island']} | {r['low_land_km2']:.1f} km² | {r['low_land_median_dist_m']:.0f} m | "
@@ -180,8 +180,8 @@ with tab_sb:
                "coastal regulation. They also differ in population, reclamation and tourism. A 20 m width covers about the "
                "same share of their low buildings with a rule (Lakshadweep) as without one (Maldives).")
 
-    for name, cap in (("fig9_setback_calibration.png", "Figure 9 — Setback coverage, as in the Research Paper"),
-                      ("fig10_setback_close_ups.png", "Figure 10 — Close-ups of the densest low-lying clusters")):
+    for name, cap in (("fig9_setback_calibration.png", "Figure 9: setback coverage, as in the Research Paper"),
+    ("fig10_setback_close_ups.png", "Figure 10: close-ups of the densest low-lying clusters")):
         pth = os.path.join(FIGURES_DIR, name)
         if os.path.exists(pth):
             st.markdown(f"##### {cap}")
@@ -191,12 +191,12 @@ with tab_pol:
     POL, TL = R.get("policy"), R.get("policy_timeline")
     st.markdown("### Do Instrument Counts Track Design Fit?")
     st.markdown("""
-    Each government's coastal rules in force in October 2026 were coded by hand from the legal texts. **Policy density**
+    I coded each government's coastal rules in force in October 2026 by hand, from the legal texts. **Policy density**
     counts six instrument types (building setback, statutory coastal zones, impact assessment law, national coastal plan,
     coast-specific authority, climate framework law). **Setback intensity** is the setback width, averaged over built-up
-    and other land and divided by 100 m. Following Knill, Schulze and Tosun (2012), these are policy outputs. They are set
-    next to the share of buildings at or below 1 m within 20 m of the shore, the same width on every island, which shows
-    whether a distance rule can fit the low land at all. That is a measure of design, not a policy outcome.
+    and other land and divided by 100 m. Following Knill, Schulze and Tosun (2012), these are policy outputs. I set them
+    next to the share of buildings at or below 1 m within 20 m of the shore, the same width on every island. That shows
+    whether a distance rule can fit the low land at all. It is a measure of design, not a policy outcome.
     """)
     if POL is None:
         st.info("Run scripts/analysis/coastal_policy_coding.py to produce data/coastal_policy_scores.csv.")
@@ -228,10 +228,10 @@ with tab_pol:
         lak = POL.set_index("jurisdiction").loc["lakshadweep"]
         st.warning(f"""
         **Instrument counts do not track design fit.** Lakshadweep has {int(lak['density'])} of the 6 instrument types and
-        its 20 m zone covers {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings; the same width would cover a
-        similar share in the Maldives and Fiji, which have no rule. The Canary Islands combine the most rules with the
-        highest coverage, but that is one case, and its coverage comes from geography: low land there is a narrow
-        beachfront strip. Neither measure shows whether rules are complied with.
+        its 20 m zone covers {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings. The same width would cover a
+        similar share in the Maldives and Fiji, which have no rule. The Canary Islands have the most rules and the highest
+        coverage, but that is one case, and the coverage comes from geography. Low land there is a narrow beachfront strip.
+        Neither measure shows whether people follow the rules.
         """)
     if TL is not None:
         st.markdown("##### Rule changes since 1988")
@@ -251,8 +251,8 @@ with tab_pol:
                      use_container_width=True, hide_index=True)
         st.caption("Direction: expansion adds or tightens a rule; dismantling removes, relaxes or exempts; reallocation moves "
                    "competence between levels of government. Coding and sources: data/policy_coding/.")
-    for name, cap in (("fig11_policy_density_intensity.png", "Figure 11 — Policy density, intensity and the same 20 m width"),
-                      ("fig12_coastal_policy_timeline.png", "Figure 12 — Coastal rule changes since 1988")):
+    for name, cap in (("fig11_policy_density_intensity.png", "Figure 11: policy density, intensity and the same 20 m width"),
+    ("fig12_coastal_policy_timeline.png", "Figure 12: coastal rule changes since 1988")):
         pth = os.path.join(FIGURES_DIR, name)
         if os.path.exists(pth):
             st.markdown(f"##### {cap}")
@@ -261,10 +261,10 @@ with tab_pol:
 with tab2:
     st.markdown("### Built-up Change on Land, 2016 to 2024 (supplementary)")
     st.markdown("""
-    Change in the Normalized Difference Built-up Index (NDBI) from cloud-masked Sentinel-2 composites,
-    measured **on land pixels only** and on land within 1 km of mapped mangroves and reefs, with 95% block-bootstrap
+    This is the change in the Normalized Difference Built-up Index (NDBI) from cloud-masked Sentinel-2 composites.
+    I measured it **on land pixels only**, and on land within 1 km of mapped mangroves and reefs, with 95% block-bootstrap
     intervals. Each island is one window, not the whole country: the Malé area (Maldives), Mahé (Seychelles)
-    and western Viti Levu (Fiji). This is supporting context, not one of the study's hypotheses.
+    and western Viti Levu (Fiji). It is background context, not one of the study's hypotheses.
     """)
     rows = []
     for key in ("maldives", "seychelles", "fiji"):
@@ -276,13 +276,13 @@ with tab2:
         st.markdown("| Island | Zone | NDBI change | 95% interval |\n|---|---|---:|---|\n" + "\n".join(
             f"| {a} | {b} | {v[0]:+.3f} | {v[1]:+.3f} to {v[2]:+.3f} |" for a, b, v in rows))
     st.info("""
-    **What changed from the first version:** it reported a large rise for Seychelles (+0.11). That was measured over
-    bounding boxes that were mostly ocean. On land pixels only, Seychelles shows no rise and the Maldives a small one.
+    **What changed from the first version.** My first version reported a large rise for Seychelles (+0.11). I had measured
+    it over boxes that were mostly ocean. On land pixels only, Seychelles shows no rise and the Maldives a small one.
     """)
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — Sources: UNEP-WCMC and IUCN, Protected Planet (WDPA, June 2026); "
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Sources: UNEP-WCMC and IUCN, Protected Planet (WDPA, June 2026); "
     "Copernicus Sentinel-2; Overture Maps buildings (ODbL)</p>",
     unsafe_allow_html=True,
 )

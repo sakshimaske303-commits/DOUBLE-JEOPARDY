@@ -111,17 +111,17 @@ st.markdown(
         <p style="color:{PALETTE['navy']}; text-transform:uppercase; letter-spacing:1.5px;
                   font-weight:700; font-size:0.85rem; margin-bottom:8px;">Why This Matters</p>
         <p style="color:{PALETTE['text_dark']}; font-size:1rem; line-height:1.6; margin:0;">
-            Rankings of small-island exposure are often built from a single elevation model and a single
-            exposure measure. This project shows how much those choices matter. On a surface elevation model the
+            Rankings of small-island exposure are often built from one elevation model and one exposure
+            measure. I wanted to see how much those choices matter. On a surface elevation model the
             Maldives have {pct(R['people'][('maldives', 'copernicus')])} of people at or below 1 m; on a
             bare-earth model, {pct(R['people'][('maldives', 'deltadtm')])}, and Lakshadweep moves from
             {pct(R['people'][('lakshadweep', 'copernicus')])} to {pct(R['people'][('lakshadweep', 'deltadtm')])}.
             Counting named places instead of people puts Seychelles level with the Maldives. And once
             reef heat stress is added, the top island depends on the weighting: Seychelles at equal weights,
-            the Maldives once exposure carries {R['cvs_crossover']:.0%} or more of the weight. A single number would hide all of this.
-            The same goes for policy: the coastal setbacks in national law cover fewer than one in ten
-            low-lying buildings on the tropical islands, because on atolls most of the land is low, not only the shore,
-            and counting a government's coastal rules says nothing about that fit.
+            the Maldives once exposure carries {R['cvs_crossover']:.0%} or more of the weight. One number would hide all of this.
+            Policy is the same. The coastal setbacks in national law cover fewer than one in ten low-lying
+            buildings on the tropical islands, because on atolls most of the land is low, not only the shore.
+            Counting a government's coastal rules tells you little about that fit.
         </p>
     </div>
     """,
@@ -134,15 +134,13 @@ with col_left:
     st.markdown("""
     ### What Is Double Jeopardy?
 
-    Small islands face a **compounding vulnerability** to climate change — high
-    physical exposure to sea-level rise, layered with **degrading natural coastal defenses**:
-    mangroves and coral reefs that have historically buffered these islands from erosion
-    and storm damage.
+    Small islands face two climate risks at once. They are highly exposed to the rising sea.
+    And the **natural coastal defenses** that have long protected them from
+    erosion and storms, mangroves and coral reefs, are under stress.
 
-    This project independently tests whether that compounding risk is real, and whether
-    it affects every ecosystem type equally. Rather than assuming mangroves and coral reefs
-    degrade together, each is tested independently across five islands spanning
-    three ocean basins.
+    I tested whether that double risk is real, and whether it hits every ecosystem the same way.
+    I did not assume that mangroves and coral reefs decline together. I tested each one separately,
+    across five islands in three ocean basins.
     """)
 
 with col_right:
@@ -158,9 +156,9 @@ with col_right:
                 living at or below 1 m ({pct(_ppl[_top_ppl])}), followed by Lakshadweep ({pct(_ppl['lakshadweep'])})
                 and Seychelles ({pct(_ppl['seychelles'])}). The Copernicus GLO-30 surface model
                 puts the Maldives at {pct(R['people'][('maldives', 'copernicus')])}: it measures tree and roof tops,
-                which lifts flat atolls most. Combined with the change in reef heat stress, the compound score
-                ranks <b>{R['label'][_cvs_sorted[0]]}</b> ({R['cvs'][_cvs_sorted[0]]:.2f}) just ahead of
-                {R['label'][_cvs_sorted[1]]} ({R['cvs'][_cvs_sorted[1]]:.2f}); the order flips once exposure
+                which lifts flat atolls most. When I add the change in reef heat stress, the compound score
+                puts <b>{R['label'][_cvs_sorted[0]]}</b> ({R['cvs'][_cvs_sorted[0]]:.2f}) just ahead of
+                {R['label'][_cvs_sorted[1]]} ({R['cvs'][_cvs_sorted[1]]:.2f}). The order flips once exposure
                 carries {R['cvs_crossover']:.0%} or more of the weight.
             </p>
         </div>
@@ -177,12 +175,12 @@ with h1:
     st.markdown(f"""
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px;
                 padding: 20px; border: 2px solid {PALETTE['risk']}; min-height: 200px;">
-        <p style="color: {PALETTE['risk']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H1 — Partly supported</p>
+        <p style="color: {PALETTE['risk']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H1: Partly supported</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">More Reef Heat Stress, No Established Trend</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
             Mean heat stress over mapped reef was higher in 2016–2020 than in 1996–2000 at all four
-            island groups with reefs (largest in Seychelles, +{R['coral_change'][('seychelles', 'reef_cells')]:.2f} °C-weeks).
-            Once serial correlation is accounted for, no monotonic trend is significant
+            island groups with reefs, most in Seychelles (+{R['coral_change'][('seychelles', 'reef_cells')]:.2f} °C-weeks).
+            But once serial correlation is taken into account, no steady trend is significant
             (Seychelles {pval(R['coral_p'][('seychelles', 'reef_cells')])}).
         </p>
     </div>
@@ -192,12 +190,12 @@ with h2:
     st.markdown(f"""
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px;
                 padding: 20px; border: 2px solid {PALETTE['mint']}; min-height: 200px;">
-        <p style="color: {PALETTE['mint']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H2 — Not Supported</p>
+        <p style="color: {PALETTE['mint']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H2: Not supported</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">No Mangrove Decline Detected</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
             Global Mangrove Watch shows no net decline on the 3 islands with mangroves at 1996, 2010 and
-            2020. These epochs are derived from a 2010 baseline, so they are not independent surveys, and
-            small atoll patches are near the product's resolution.
+            2020. These three years are all worked out from a 2010 baseline, so they are not independent
+            surveys, and the small atoll patches are close to the smallest size the product can see.
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -206,11 +204,11 @@ with h3:
     st.markdown(f"""
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px;
                 padding: 20px; border: 2px solid {PALETTE['cyan']}; min-height: 200px;">
-        <p style="color: {PALETTE['cyan']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H3 — Not supported</p>
+        <p style="color: {PALETTE['cyan']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">H3: Not supported</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Protection Does Not Track Risk</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
-            Share of the 10 km coastal zone protected ranges from {pct(R['protected']['maldives'])} (Maldives) to
-            {pct(R['protected']['seychelles'])} (Seychelles) and is unrelated to the compound score
+            The protected share of the 10 km coastal zone ranges from {pct(R['protected']['maldives'])} (Maldives) to
+            {pct(R['protected']['seychelles'])} (Seychelles), and it is unrelated to the compound score
             (r = {R['gov']['r']:.2f}, n = {R['gov']['n']}; Lakshadweep has no WDPA record). Descriptive only.
         </p>
     </div>
@@ -223,13 +221,13 @@ if _SB is not None:
     st.markdown(f"""
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px; margin-top: 18px;
                 padding: 20px; border: 2px solid {PALETTE['navy']};">
-        <p style="color: {PALETTE['navy']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension — Coastal setbacks</p>
+        <p style="color: {PALETTE['navy']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension: coastal setbacks</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">The Building Rules Are Drawn in the Wrong Place</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
-            Across about 1.35 million building footprints, {_o('Seychelles'):.0f}% of the buildings at or below 1 m in
-            Seychelles stand landward of its 25 m setback, and {_o('Lakshadweep'):.0f}% in Lakshadweep landward of its 20 m zone;
-            the Maldives and Fiji have no setback for inhabited land. Only the Canary Islands' 100 m Ley de Costas line
-            covers most of them ({100 - _o('Canary Islands'):.0f}%). See Governance &amp; Encroachment → Coastal Setbacks.
+            I checked about 1.35 million building footprints. {_o('Seychelles'):.0f}% of the buildings at or below 1 m in
+            Seychelles stand landward of its 25 m setback, and {_o('Lakshadweep'):.0f}% in Lakshadweep stand landward of its 20 m zone.
+            The Maldives and Fiji have no setback for inhabited land. Only the Canary Islands' 100 m Ley de Costas line
+            covers most of their low buildings ({100 - _o('Canary Islands'):.0f}%). See Governance &amp; Encroachment → Coastal Setbacks.
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -240,13 +238,13 @@ if _POL is not None:
     st.markdown(f"""
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px; margin-top: 18px;
                 padding: 20px; border: 2px solid {PALETTE['green']};">
-        <p style="color: {PALETTE['green']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension — Comparing the five governments' coastal rules</p>
+        <p style="color: {PALETTE['green']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension: comparing the five governments' coastal rules</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Instrument Counts Do Not Track Design Fit</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
-            Each government's coastal rules were coded from the legal texts: six instrument types for policy density,
+            I coded each government's coastal rules from the legal texts: six instrument types for policy density,
             the setback width for intensity, and 23 dated rule changes since 1988. Lakshadweep has
             {int(_p.loc['lakshadweep', 'density'])} of the 6 instrument types and its 20 m zone covers
-            {_p.loc['lakshadweep', 'low_within_statutory_setback_pct']:.1f}% of its low buildings; the Maldives has
+            {_p.loc['lakshadweep', 'low_within_statutory_setback_pct']:.1f}% of its low buildings. The Maldives has
             {int(_p.loc['maldives', 'density'])} and no setback, and the same width would cover {_p.loc['maldives', 'low_within_20m_pct']:.1f}% there. Spain relaxed its coastal law in 2013, and the Maldives
             widened exemptions from environmental review in 2024–2025. See the Comparative Policy page.
         </p>
@@ -259,12 +257,12 @@ st.markdown("### Explore the Analysis")
 
 nav_items = [
     ("Study Design", "Islands, methodology, and hypotheses"),
-    ("Theoretical Foundations", "The physical and ecological theory behind compound coastal risk"),
-    ("Ecological Findings", "Coral thermal stress vs. mangrove stability"),
+    ("Theoretical Foundations", "The physics and ecology behind the two risks"),
+    ("Ecological Findings", "Coral heat stress and mangrove extent, side by side"),
     ("Physical Exposure", "People and places at or below 1 m, on two elevation models"),
-    ("Compound Vulnerability", "The signature cross-island ranking"),
+    ("Compound Vulnerability", "How the five island groups rank, and how fragile that ranking is"),
     ("Governance & Encroachment", "Protection alignment, coastal setbacks, policy comparison and settlement pressure"),
-    ("Interactive Maps & Plots", "Live geospatial exploration plus the four headline charts"),
+    ("Interactive Maps & Plots", "Maps to explore, plus the four main charts"),
     ("Robustness & Corrections", "Every sensitivity check, and what Version 1 got wrong"),
     ("Comparative Policy", "Five governments' coastal law coded: density, intensity, rule changes since 1988 and the policy brief"),
 ]

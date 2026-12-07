@@ -26,10 +26,10 @@ st.markdown(
 st.markdown("---")
 
 st.markdown(f"""
-Exposure is measured as the **share of people living on land at or below 1 m** (WorldPop 2020, 100 m),
-and, as a second measure, the share of **named places** (OpenStreetMap points) at or below 1 m. Heights
+I measure exposure as the **share of people living on land at or below 1 m** (WorldPop 2020, 100 m).
+As a second measure I use the share of **named places** (OpenStreetMap points) at or below 1 m. Heights
 come from **{source_label(P)}**, with Copernicus GLO-30 kept for comparison. Heights are above the
-EGM2008 geoid, used as an approximation of mean sea level; this is a threshold on elevation, not a flood model.
+EGM2008 geoid, which I use as an approximation of mean sea level. This is a height threshold, not a flood model.
 """)
 
 st.markdown("---")
@@ -55,29 +55,29 @@ for col, isl in zip(cols, ORDER):
         """, unsafe_allow_html=True)
 
 st.markdown("")
-st.markdown("##### Figure 2 — As it appears in the Research Paper")
+st.markdown("##### Figure 2, as it appears in the Research Paper")
 fig2_path = os.path.join(FIGURES_DIR, "fig2_physical_exposure_by_island.png")
 if os.path.exists(fig2_path):
     show_image(fig2_path)
 
 st.info(f"""
-**Why two elevation models.** Copernicus GLO-30 is a *surface* model: over a wooded or built-up
+**Why two elevation models.** Copernicus GLO-30 is a *surface* model. Over a wooded or built-up
 atoll it measures the tops of trees and roofs, not the ground. DeltaDTM (Pronk et al. 2024) corrects
-Copernicus with ICESat-2 and GEDI lidar to a bare-earth model of the coastal zone. On the Maldives the
+Copernicus with ICESat-2 and GEDI lidar, giving a bare-earth model of the coastal zone. On the Maldives the
 share of people at or below 1 m rises from {pct(R['people'][('maldives', 'copernicus')])} to
 {pct(R['people'][('maldives', 'deltadtm')])}, and on Lakshadweep from {pct(R['people'][('lakshadweep', 'copernicus')])}
-to {pct(R['people'][('lakshadweep', 'deltadtm')])}. Where the Copernicus surface is above 30 m the ground is
-treated as high terrain and DeltaDTM is not used: on small forested granite islands in Seychelles
-DeltaDTM otherwise reads a hill as sea level.
+to {pct(R['people'][('lakshadweep', 'deltadtm')])}. Where the Copernicus surface is above 30 m, I treat the ground
+as high terrain and do not use DeltaDTM. Otherwise, on small forested granite islands in Seychelles,
+DeltaDTM reads a hill as sea level.
 """)
 
 st.markdown("---")
 st.markdown("### Two Ways to Count: People and Named Places")
 st.markdown("""
-Most OpenStreetMap "settlement" points on these islands are names of islands and islets, not
+On these islands, most OpenStreetMap "settlement" points are names of islands and islets, not
 villages, and some are labels for whole atolls sitting in open water. That is why people are the main
-measure. The share of named places is kept as a second measure because it shows where *mapped places*
-sit, including uninhabited and resort islets.
+measure. I keep the share of named places as a second measure because it shows where *mapped places*
+are, including uninhabited and resort islets.
 """)
 
 names = [R["label"][i] for i in ORDER]
@@ -102,12 +102,12 @@ st.warning(f"""
 ({pct(R['people'][('maldives', P)])}). By named places, the Maldives ({pct(R['places'][('maldives', P)])}) and
 Seychelles ({pct(R['places'][('seychelles', P)])}) are close, because Seychelles has many small low coral islets with
 few residents. Places with no usable elevation (labels in open water with no land within 60 m) are left out,
-not counted as safe; usable coverage is below 80% for {', '.join(low_cov) if low_cov else 'no island'}.
+not counted as safe. Usable coverage is below 80% for {', '.join(low_cov) if low_cov else 'no island'}.
 """)
 
 fig3_path = os.path.join(FIGURES_DIR, "fig3_settlement_vs_population_weighted.png")
 if os.path.exists(fig3_path):
-    st.markdown("##### Figure 3 — As it appears in the Research Paper")
+    st.markdown("##### Figure 3, as it appears in the Research Paper")
     show_image(fig3_path)
 
 st.markdown("---")
@@ -147,8 +147,8 @@ Seychelles {R['places_05'][('seychelles', P)]:.1f}% → {R['places_15'][('seyche
 Lakshadweep {R['places_05'][('lakshadweep', P)]:.1f}% → {R['places_15'][('lakshadweep', P)]:.1f}%,
 Fiji {R['places_05'][('fiji', P)]:.1f}% → {R['places_15'][('fiji', P)]:.1f}%,
 Canary Islands {R['places_05'][('canary', P)]:.1f}% → {R['places_15'][('canary', P)]:.1f}%.
-On a bare-earth model the atolls are very sensitive to the chosen level: half of the Maldives' named
-places sit at or below 1.5 m.
+On a bare-earth model the atolls are very sensitive to the chosen level. Half of the Maldives' named
+places are at or below 1.5 m.
 """)
 
 st.markdown("---")
@@ -157,13 +157,13 @@ st.info("""
 - They are not flood maps: no tides, storm surge, waves or connection to the sea are modelled.
 - Heights are relative to EGM2008, an approximation of mean sea level, not to high tide.
 - DeltaDTM's mean absolute error against airborne lidar is about 0.4–0.5 m, which is large next to a
-  1 m threshold; the comparison between models matters more than any single percentage.
+  1 m threshold. So the comparison between models matters more than any single percentage.
 - WorldPop is a modelled population surface, not a census.
 """)
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — Sources: DeltaDTM v1.1 (Pronk et al. 2024), "
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Sources: DeltaDTM v1.1 (Pronk et al. 2024), "
     "Copernicus DEM GLO-30, WorldPop 2020, OpenStreetMap</p>",
     unsafe_allow_html=True,
 )

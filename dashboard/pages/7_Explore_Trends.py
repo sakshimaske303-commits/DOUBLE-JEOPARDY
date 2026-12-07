@@ -129,10 +129,10 @@ if selected_islands:
     st.markdown(
         "<p class='caption-text'>Each line is the mean Degree Heating Weeks over all mapped reef cells "
         "(Canary Islands: one 5 km cell, no mapped reef). Dashed segments are the 1996–2000 and 2016–2020 means. "
-        "The p-value is a seasonal Mann-Kendall test on monthly means, corrected for serial correlation "
-        "(DHW is a 12-week running sum, so neighbouring months are not independent). "
-        + ("No island shows a significant trend at the 5% level once this is accounted for; "
-           "without the correction Seychelles would appear significant."
+        "The p-value is from a seasonal Mann-Kendall test on monthly means, corrected for serial correlation. "
+        "DHW is a 12-week running sum, so neighbouring months are not independent. "
+        + ("Once this is taken into account, no island shows a significant trend at the 5% level. "
+        "Without the correction, Seychelles and the Maldives would appear significant."
            if not sig else f"Significant at the 5% level: {', '.join(sig)}.")
         + "</p>",
         unsafe_allow_html=True,
@@ -179,12 +179,12 @@ if selected_mangrove_islands:
 
     st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False})
     st.markdown(
-        "<p class='caption-text'>Near-flat lines: Global Mangrove Watch shows no decline in mapped mangrove extent on any of the three islands. Mangrove patches on the atolls are close to the 25 m pixel size, so small losses there may not be detectable.</p>",
+        "<p class='caption-text'>The lines are almost flat. Global Mangrove Watch shows no decline in mapped mangrove extent on any of the three islands. Mangrove patches on the atolls are close to the 25 m pixel size, so small losses there may not show up.</p>",
         unsafe_allow_html=True,
     )
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — Source: NOAA Coral Reef Watch, Global Mangrove Watch</p>",
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Sources: NOAA Coral Reef Watch, Global Mangrove Watch</p>",
     unsafe_allow_html=True,
 )

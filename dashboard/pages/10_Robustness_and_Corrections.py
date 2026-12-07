@@ -29,7 +29,7 @@ st.markdown(f"""
     <p style="color:{PALETTE['text_dark']}; font-size:1rem; line-height:1.6; margin:0;">
         Which island looks most vulnerable depends a lot on choices made along the way, from the height data to the
         weights. This page puts every check in one place: the choices that
-        move the answer, the ones that do not, and the results from the first version that were withdrawn.
+        move the answer, the ones that do not, and the results from my first version that I withdrew.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -64,11 +64,11 @@ with tab1:
          f"{pct(P[('maldives', 'deltadtm')])}. For named places the leader changes from Seychelles to the Maldives. "
          "No other choice moves the numbers as much."),
         ("Holds", "Same points on both models",
-         "DeltaDTM leaves out some points, so the two models do not count quite the same places. On the 154 Seychelles points both share, "
+         "DeltaDTM leaves out some points, so the two models do not count exactly the same places. On the 154 Seychelles points both share, "
          "Copernicus still puts Seychelles ahead (8.4% against the Maldives' 4.4%), so the change of leader is real."),
         ("Sensitive", "Exposure measure",
          f"Counting named places puts Seychelles ({pct(PL[('seychelles', 'deltadtm')])}) level with the Maldives "
-         f"({pct(PL[('maldives', 'deltadtm')])}); counting people puts the Maldives far ahead and Lakshadweep second."),
+         f"({pct(PL[('maldives', 'deltadtm')])}). Counting people puts the Maldives far ahead and Lakshadweep second."),
         ("Sensitive", "Water level",
          f"Maldives named places at 0.5 / 1.0 / 1.5 m: {pct(R['places_05'][('maldives', 'deltadtm')])} / "
          f"{pct(PL[('maldives', 'deltadtm')])} / {pct(R['places_15'][('maldives', 'deltadtm')])}. Half of the Maldives' places sit at or below 1.5 m."),
@@ -76,14 +76,14 @@ with tab1:
          f"Seychelles is top of the compound score up to an exposure weight of {cross - 0.01:.0%}, the Maldives from {cross:.0%}. "
          "Equal weights sit right at the crossover, so the top two are a near tie."),
         ("Holds", "Reef heat series",
-         "Reef-cell mean, one 5 km cell, or a ±0.15° box around it: no version reaches p < 0.05 once serial correlation is "
-         "accounted for (corrected p 0.09 to 0.90)."),
+         "Reef-cell mean, one 5 km cell, or a ±0.15° box around it. No version reaches p < 0.05 once serial correlation is "
+         "taken into account (corrected p 0.09 to 0.90)."),
         ("Holds", "Coral test, rewritten from scratch",
          "An independent NumPy version of the seasonal Mann-Kendall test and the Hirsch-Slack correction "
          "reproduces the uncorrected p-values exactly and the corrected ones to within 0.005 "
          "(scripts/validation/coral_trend_check.py)."),
         ("Sensitive", "Governance, leave one out",
-         f"r = {G['r']:.2f} on four island groups; removing Seychelles alone moves it to {G['loo_no_sey']:.2f}. "
+         f"r = {G['r']:.2f} on four island groups. Removing Seychelles alone moves it to {G['loo_no_sey']:.2f}. "
          "With n = 4 this is a description, not a test."),
     ]
     if SB is not None:
@@ -103,42 +103,42 @@ with tab1:
     checks += [
         ("Holds", "Distance on the ellipsoid",
          "For about 13,000 sampled buildings, ellipsoidal (Vincenty) distances differ from the flat approximation by a "
-         "median of under 0.5 m on the tropical islands and 3.8 m in the Canaries; fewer than 0.1% change side of a "
+         "median of under 0.5 m on the tropical islands and 3.8 m in the Canaries. Fewer than 0.1% change side of a "
          "20, 25 or 100 m line (scripts/validation/setback_distance_check.py)."),
         ("Holds", "Boundary reader",
          "The setback script's own GeoPackage reader gives the same land areas as GeoPandas for all five island groups."),
         ("Open", "Shoreline and legal line",
-         "Setback distances run to the edge of the island outlines, not the legal high water mark: some tens of metres of error, "
-         "small next to medians of 80–136 m. Only national law is compared, not local plans or enforcement."),
+         "I measured setback distances to the edge of the island outlines, not to the legal high water mark. That adds some tens "
+         "of metres of error, which is small next to medians of 80–136 m. I compared national law only, not local plans or enforcement."),
         ("Open", "Data coverage",
-         "Fiji's buildings are OpenStreetMap only; 4,478 Maldivian buildings fall outside the island outlines; "
-         "the Lakshadweep setback width rests on secondary sources; reef heat stress ends in 2020."),
+         "Fiji's buildings come from OpenStreetMap only. 4,478 Maldivian buildings fall outside the island outlines. "
+         "The Lakshadweep setback width comes from secondary sources, and the reef heat stress record ends in 2020."),
         ("Open", "Policy coding",
-         "One coder, no inter-coder reliability check; each value carries its source and verification level. "
-         "The Lakshadweep width and the Maldivian changes of 2024–2025 rest on secondary sources."),
+         "I coded everything alone, so there is no inter-coder reliability check. Each value has its source and verification level. "
+         "The Lakshadweep width and the Maldivian changes of 2024–2025 come from secondary sources."),
     ]
     rows(checks)
 
 with tab2:
-    st.markdown("### Six results from Version 1 that were withdrawn")
-    st.markdown("Each came from a measurement choice that is easy to make and hard to see.")
+    st.markdown("### Six results from Version 1 that I withdrew")
+    st.markdown("Each one came from a measurement choice that is easy to make and hard to notice.")
     rows([
         ("Withdrawn", "\"78.3% of Seychelles settlements at risk\"",
-         "188 of 244 points read −32767 m, the raster's no-data value, and were counted as below 1 m; most OSM \"settlement\" "
-         "points are island names, some in open water. Now: one shared elevation rule, people as the main measure."),
+         "188 of 244 points read −32767 m, the raster's no-data value, and my code counted them as below 1 m. Most OSM \"settlement\" "
+         "points are island names, some in open water. Now there is one shared elevation rule, and people are the main measure."),
         ("Withdrawn", "Surface elevation model only",
          "Copernicus reads palm canopy and roofs as ground. On bare earth, Lakshadweep goes from under 1% to over 6% of people "
          "at or below 1 m."),
         ("Withdrawn", "\"Significant coral trends\" (p = 0.0046, 0.0069)",
-         "One 5 km cell per island and a test that treats overlapping 12-week sums as independent months. With reef-cell means "
+         "These came from one 5 km cell per island and a test that treats overlapping 12-week sums as independent months. With reef-cell means "
          "and the serial-correlation correction, no trend is significant."),
         ("Withdrawn", "\"Seychelles is top at every weighting\"",
          "Both Version 1 inputs happened to be highest for Seychelles, so it scored 1.0 by construction. With people and "
          f"reef-cell means the inputs disagree and the top changes at {cross:.0%}."),
         ("Withdrawn", "\"Governance r = 0.965, p = 0.035\"",
-         f"Overlapping protected areas counted twice and coverage divided by land area. As a share of the coastal zone, r = {G['r']:.2f}."),
+         f"I had counted overlapping protected areas twice and divided coverage by land area. As a share of the coastal zone, r = {G['r']:.2f}."),
         ("Withdrawn", "\"Seychelles built-up rise +0.11\"",
-         "Measured over bounding boxes that were mostly ocean. On land only, Seychelles shows no rise."),
+         "I had measured it over bounding boxes that were mostly ocean. On land only, Seychelles shows no rise."),
     ])
 
 with tab3:
@@ -160,7 +160,7 @@ with tab3:
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — paper Sections 4.6 and 6.1; every number "
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Paper Sections 4.6 and 6.1; every number is "
     "rerun by scripts/run_all.py</p>",
     unsafe_allow_html=True,
 )

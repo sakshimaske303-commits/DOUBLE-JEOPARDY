@@ -23,22 +23,22 @@ st.markdown(
 st.markdown("---")
 
 st.markdown("""
-DOUBLE JEOPARDY tests mangrove and coral reef ecosystems **independently**, rather than assuming
-both degrade uniformly. Reef heat stress was higher in 2016–2020 than in 1996–2000 at every island
-group with mapped reef, although no monotonic trend is statistically established; mangrove area shows
-no change in Global Mangrove Watch between 1996 and 2020.
+I tested mangroves and coral reefs **separately**, instead of assuming both decline in the same way.
+Reef heat stress was higher in 2016–2020 than in 1996–2000 at every island group with mapped reef,
+but no steady trend is statistically established. Mangrove area shows no change in Global Mangrove
+Watch between 1996 and 2020.
 """)
 
 st.markdown("---")
 
-tab1, tab2 = st.tabs(["Coral Reefs — H1 (Partly supported)", "Mangroves — H2 (Not supported)"])
+tab1, tab2 = st.tabs(["Coral Reefs: H1 (Partly supported)", "Mangroves: H2 (Not supported)"])
 
 with tab1:
     st.markdown("### Coral Thermal Stress: 1996–2020")
     st.markdown("""
-    Coral degradation was measured using **Degree Heating Week (DHW)**, a satellite-derived measure
-    of accumulated thermal stress. Values above 4°C-weeks are associated with significant bleaching;
-    values above 8°C-weeks are associated with severe bleaching and coral mortality.
+    I measured reef heat stress with **Degree Heating Weeks (DHW)**, a satellite measure of how much
+    heat stress has built up. Values above 4°C-weeks are linked to significant bleaching. Values above
+    8°C-weeks are linked to severe bleaching and coral death.
     """)
 
     col1, col2, col3, col4, col5 = st.columns(5)
@@ -80,29 +80,29 @@ with tab1:
     st.warning(f"""
     **Heat stress was higher in 2016–2020 than in 1996–2000 at all four island groups with mapped
     reef**, most in Seychelles (+{R['coral_change'][('seychelles', 'reef_cells')]:.2f} °C-weeks on average over its reef
-    cells, peak {R['coral_max'][('seychelles', 'reef_cells')]:.1f} °C-weeks in 2016). A monotonic trend over the full
-    1996–2020 series is **not** established: the correlated seasonal Mann-Kendall test, which allows for
-    the strong month-to-month dependence of a 12-week running sum like DHW, gives
+    cells, peak {R['coral_max'][('seychelles', 'reef_cells')]:.1f} °C-weeks in 2016). But a steady trend over the full
+    1996–2020 series is **not** established. DHW is a 12-week running sum, so each month depends strongly on
+    the months before it. The correlated seasonal Mann-Kendall test allows for this, and it gives
     {pval(R['coral_p'][('seychelles', 'reef_cells')])} for Seychelles and {pval(R['coral_p'][('maldives', 'reef_cells')])} for the Maldives.
-    An ordinary seasonal test, which treats neighbouring months as independent, would have called both
-    significant ({pval(R['coral_p_uncorrected'][('seychelles', 'reef_cells')])} and {pval(R['coral_p_uncorrected'][('maldives', 'reef_cells')])});
-    that was the first version's mistake. The Canary Islands value comes from an offshore cell with no mapped reef.
+    An ordinary seasonal test treats neighbouring months as independent, and it would have called both
+    significant ({pval(R['coral_p_uncorrected'][('seychelles', 'reef_cells')])} and {pval(R['coral_p_uncorrected'][('maldives', 'reef_cells')])}).
+    That was the mistake in my first version. The Canary Islands value comes from an offshore cell with no mapped reef.
     """)
 
     st.markdown("")
-    st.markdown("##### Figure 5 — As it appears in the Research Paper")
+    st.markdown("##### Figure 5, as it appears in the Research Paper")
     fig4_path = os.path.join(FIGURES_DIR, "fig4_coral_thermal_stress_trends.png")
     if os.path.exists(fig4_path):
         show_image(fig4_path)
     else:
-        st.caption("Figure not found yet — run research_paper_figures.py once to generate it.")
+        st.caption("Figure not found yet. Run research_paper_figures.py once to make it.")
 
 with tab2:
     st.markdown("### Mangrove Extent at Three Epochs")
     st.markdown("""
-    Mangrove extent was measured at **three epochs** (1996, 2010, 2020) from Global Mangrove Watch v3,
-    with area calculated in an equal-area projection. The 1996 and 2020 layers are derived by change
-    detection from the 2010 baseline, so they are not independent surveys.
+    I measured mangrove extent at **three points in time** (1996, 2010, 2020) from Global Mangrove Watch v3,
+    with area calculated in an equal-area projection. The 1996 and 2020 layers are worked out from the
+    2010 baseline by change detection, so they are not independent surveys.
     """)
 
     col1, col2, col3 = st.columns(3)
@@ -137,33 +137,33 @@ with tab2:
 
     st.markdown("")
     st.success("""
-    **No net decline detected in any tested island.** Mangrove extent remained essentially stable
-    across all three time points and all three islands where mangroves are present — Fiji even
-    shows a marginal net increase. Note that the Global Mangrove Watch 1996 and 2020 layers are
-    change maps built on its 2010 baseline, so the three dates are not fully independent surveys. This does not support Hypothesis H2. It is a comparison of three snapshots,
-    not a continuous trend test like the coral analysis.
+    **No net decline on any island I tested.** Mangrove extent stayed about the same at all three
+    time points, on all three islands that have mangroves. Fiji even shows a small net increase. The Global
+    Mangrove Watch 1996 and 2020 layers are change maps built on its 2010 baseline, so the three dates
+    are not fully independent surveys. This does not support Hypothesis H2. It compares three snapshots;
+    it is not a continuous trend test like the coral analysis.
     """)
 
     st.markdown("")
-    st.markdown("##### Figure 4 — As it appears in the Research Paper")
+    st.markdown("##### Figure 4, as it appears in the Research Paper")
     fig5_path = os.path.join(FIGURES_DIR, "fig5_mangrove_extent_over_time.png")
     if os.path.exists(fig5_path):
         show_image(fig5_path)
     else:
-        st.caption("Figure not found yet — run research_paper_figures.py once to generate it.")
+        st.caption("Figure not found yet. Run research_paper_figures.py once to make it.")
 
 st.markdown("---")
 
 st.markdown("### Why the Difference Matters")
 st.markdown("""
-Over 1996–2020 the two buffers did not move together: mean reef heat stress was higher in the later
-period, driven largely by the 2016 event, while Global Mangrove Watch detects no change in mangrove
-area. With five island groups this describes these cases; it is a reason to assess the two
-ecosystems separately rather than as one buffer, not a general result.
+Over 1996–2020 the two buffers did not move together. Mean reef heat stress was higher in the later
+period, mostly because of the 2016 event, while Global Mangrove Watch shows no change in mangrove
+area. With five island groups this only describes these cases. It is not a general result, but it is
+a reason to look at the two ecosystems separately instead of treating them as one buffer.
 """)
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — Source: NOAA Coral Reef Watch, Global Mangrove Watch</p>",
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Sources: NOAA Coral Reef Watch, Global Mangrove Watch</p>",
     unsafe_allow_html=True,
 )

@@ -94,37 +94,37 @@ st.markdown("### Hypotheses")
 col1, col2, col3 = st.columns(3)
 with col1:
     st.info("""
-    **H1 — Coral Pathway**
+    **H1: Coral pathway**
 
     Reef heat stress (Degree Heating Weeks over mapped reef) increased over
     1996–2020.
     """)
 with col2:
     st.info("""
-    **H2 — Mangrove Pathway**
+    **H2: Mangrove pathway**
 
     Mangrove extent (Global Mangrove Watch) declined over the same period.
     """)
 with col3:
     st.info("""
-    **H3 — Governance Alignment**
+    **H3: Governance alignment**
 
     Coastal protected-area coverage is higher where the compound score is higher.
-    Secondary and descriptive only (n = 4).
+    This one is secondary and only descriptive (n = 4).
     """)
 
 st.info("""
-**Policy extension — Coastal setbacks (descriptive, RQ2).** Are the setbacks in national law (Canary Islands 100 m,
+**Policy extension: coastal setbacks (descriptive, RQ2).** Are the setbacks in national law (Canary Islands 100 m,
 Seychelles 25 m, Lakshadweep 20 m, none for inhabited land in the Maldives and Fiji) drawn where the buildings at or
-below 1 m stand? Checked on about 1.35 million building footprints, with the coastal instruments classified by Hood's
-NATO scheme and the Maldives–Lakshadweep pair as the closest the sample has to a most similar comparison.
+below 1 m stand? I checked this on about 1.35 million building footprints. I classified the coastal instruments with
+Hood's NATO scheme, and the Maldives–Lakshadweep pair is the closest the sample has to a most similar comparison.
 """)
 
 st.info("""
-**Policy extension — Coastal policy coding (descriptive).** How dense and how demanding are the five governments'
-coastal rules, and do those counts track whether the rules fit the low-lying land? Six instrument types coded from the
-legal texts (policy density), the setback width (intensity), 23 dated rule changes since 1988 coded as expansion,
-dismantling or a shift between levels of government, and the V-Dem electoral democracy index for the political setting.
+**Policy extension: coastal policy coding (descriptive).** How many coastal rules do the five governments have, how
+demanding are they, and do those counts track whether the rules fit the low-lying land? From the legal texts I coded six
+instrument types (policy density), the setback width (intensity), and 23 dated rule changes since 1988, each marked as
+expansion, dismantling or a shift between levels of government. The V-Dem electoral democracy index gives the political setting.
 """)
 
 st.markdown("---")
@@ -132,21 +132,21 @@ st.markdown("---")
 st.markdown("### Methodology at a Glance")
 
 st.markdown("""
-1. **Physical Exposure** — Share of people (WorldPop 2020) living at or below 1 m on a bare-earth
-   elevation model (DeltaDTM v1.1), with Copernicus GLO-30 as a comparison and the share of
-   OpenStreetMap named places as a second measure; 0.5 m and 1.5 m as sensitivity checks.
+1. **Physical exposure:** the share of people (WorldPop 2020) living at or below 1 m on a bare-earth
+   elevation model (DeltaDTM v1.1). Copernicus GLO-30 is the comparison, and the share of
+   OpenStreetMap named places is a second measure. 0.5 m and 1.5 m are sensitivity checks.
 
-2. **Ecosystem Trends** — Mangrove extent at three time points (1996, 2010, 2020); reef heat
-   stress as mean Degree Heating Weeks over all mapped reef, 1996–2020, compared by period
-   and tested with a seasonal Mann-Kendall test corrected for serial correlation.
+2. **Ecosystem trends:** mangrove extent at three time points (1996, 2010, 2020), and reef heat
+   stress as mean Degree Heating Weeks over all mapped reef, 1996–2020. I compared the periods
+   and tested the trend with a seasonal Mann-Kendall test corrected for serial correlation.
 
-3. **Compound Vulnerability Score** — Exposure and change in reef heat stress, each scaled 0–1
-   and averaged, with the weighting swept from 0 to 100%. A descriptive ranking within this sample.
+3. **Compound vulnerability score:** exposure and the change in reef heat stress, each scaled 0–1
+   and averaged, with the weighting swept from 0 to 100%. It only ranks the islands within this sample.
 
-4. **Governance Alignment** — Share of the 10 km coastal zone that is protected, compared with
+4. **Governance alignment:** the share of the 10 km coastal zone that is protected, compared with
    the compound score across the four island groups with a WDPA record. Descriptive only (n = 4).
 
-5. **Built-up Change (supplementary)** — Sentinel-2 NDBI change on land, 2016–2024, including
+5. **Built-up change (supplementary):** Sentinel-2 NDBI change on land, 2016–2024, including
    land within 1 km of mangroves and reefs.
 """)
 

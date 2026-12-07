@@ -35,10 +35,10 @@ st.markdown(
 st.markdown("---")
 
 st.markdown("""
-Five governments regulate five low island groups against the same rising sea. This page compares their coastal
-policy in four steps: the **design** of the comparison, the **instruments** each government uses, how dense and
-demanding those instruments are against whether a distance rule can fit the low-lying land (**policy design**), and how
-the rules **changed over time** and under which political setting.
+Five governments regulate five low island groups facing the same rising sea. This page compares their coastal
+policy in four steps. First, how the comparison is set up. Second, which instruments each government uses. Third,
+how many instruments there are and how demanding they are, set against whether a distance rule can fit the
+low-lying land (**policy design**). Fourth, how the rules changed over time, and under which political setting.
 """)
 
 c1, c2, c3, c4 = st.columns(4)
@@ -79,10 +79,10 @@ st.markdown("""
 # ---------------- 3. Density, intensity, reach ----------------
 st.markdown("### 3. Instrument Counts and Design Fit")
 st.markdown("""
-Each government's coastal rules in force in October 2026 were coded by hand from the legal texts. **Policy density**
-counts six instrument types; **setback intensity** is the setback width, averaged over built-up and other land and
-divided by 100 m. Both are policy outputs. They are set next to the share of buildings at or below 1 m within 20 m of
-the shore, the same width on every island, which shows whether a distance rule can fit the low land at all.
+I coded each government's coastal rules in force in October 2026 by hand, from the legal texts. **Policy density**
+counts six instrument types. **Setback intensity** is the setback width, averaged over built-up and other land and
+divided by 100 m. Both are policy outputs. I set them next to the share of buildings at or below 1 m within 20 m of
+the shore, the same width on every island. That shows whether a distance rule can fit the low land at all.
 """)
 code_path = os.path.join(DATA, "policy_coding", "coastal_policy_coding.csv")
 if POL is None or not os.path.exists(code_path):
@@ -127,9 +127,9 @@ else:
     lak, mal = P.loc["lakshadweep"], P.loc["maldives"]
     st.warning(f"""
     **Instrument counts do not track design fit.** Lakshadweep has {int(lak['density'])} of the 6 instrument types and a
-    20 m zone covering {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings; the Maldives has {int(mal['density'])}
-    and no setback, and the same 20 m width would cover {mal['low_within_20m_pct']:.1f}% there. Covering three in four low
-    buildings would take
+    20 m zone covering {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings. The Maldives has {int(mal['density'])}
+    and no setback, and the same 20 m width would cover {mal['low_within_20m_pct']:.1f}% there. To cover three in four low
+    buildings, a setback would need
     {P.loc[['lakshadweep', 'seychelles', 'fiji', 'maldives'], 'setback_for_75pct_low_m'].min():.0f}–{P.loc[['lakshadweep', 'seychelles', 'fiji', 'maldives'], 'setback_for_75pct_low_m'].max():.0f} m
     on these islands, against {P.loc['canary', 'setback_for_75pct_low_m']:.0f} m in the Canary Islands.
     """)
@@ -143,10 +143,10 @@ else:
     t["year"] = t["date"].astype(str).str[:4].astype(int)
     n = t["direction"].value_counts()
     st.markdown(f"""
-    Of {len(t)} dated changes, **{n.get('expansion', 0)} added or tightened rules**, **{n.get('dismantling', 0)} relaxed them**
-    and **{n.get('reallocation', 0)} moved competence between levels of government**. Spain's 2013 reform extended
-    coastal concessions and removed 12 settlements from the public domain; in the Maldives, a 2024 amendment allowed
-    reclamation in previously protected areas and in 2025 the Environmental Protection Agency was replaced by an
+    Of {len(t)} dated changes, {n.get('expansion', 0)} added or tightened rules, {n.get('dismantling', 0)} relaxed them
+    and {n.get('reallocation', 0)} moved competence between levels of government. Spain's 2013 reform extended
+    coastal concessions and removed 12 settlements from the public domain. In the Maldives, a 2024 amendment allowed
+    reclamation in previously protected areas, and in 2025 the Environmental Protection Agency was replaced by an
     authority under ministerial control. In 2023 Spain transferred coastal management functions to the Canary Islands
     government.
     """)
@@ -199,12 +199,12 @@ else:
 # ---------------- 5. Policy brief ----------------
 st.markdown("### 5. What It Means for Coastal Policy")
 st.success("""
-**Policy brief: Distance rules do not fit atolls**
+**Policy brief: distance rules do not fit atolls**
 
 1. **Set height requirements on atolls and low islands.** Minimum floor or ground levels apply to low buildings wherever they stand.
-2. **Test proposed rules against where buildings stand**, using open building footprints and bare-earth elevation.
-3. **Use bare-earth elevation data** on forested islands; surface models can understate exposure five to eight times.
-4. **Check instrument counts against design fit**, since counting laws can rank a government highly when its rules are drawn where few people at risk live.
+2. **Test proposed rules against where buildings stand.** Use open building footprints and bare-earth elevation.
+3. **Use bare-earth elevation data on forested islands.** Surface models can understate exposure five to eight times.
+4. **Check instrument counts against design fit.** Counting laws can rank a government highly even when its rules are drawn where few people at risk live.
 5. **Track amendments over time.** Exemptions and longer concessions weaken protection without repealing any rule.
 
 The full two-page brief opens from the documentation viewer on the home page.
@@ -212,16 +212,16 @@ The full two-page brief opens from the documentation viewer on the home page.
 
 st.markdown("##### Limits")
 st.markdown("""
-- The coding was done by one coder; every value carries its source and verification level so it can be rechecked.
-- "Not found" is coded 0 but is not proof that a rule does not exist.
-- The Lakshadweep setback width and the Maldivian changes of 2024–2025 rest on secondary sources.
-- Only national law is compared, not local plans, permits or enforcement, and many buildings predate the rules, so coverage shows design fit, not compliance.
+- I did the coding alone. Every value has its source and verification level, so anyone can recheck it.
+- "Not found" is coded 0, but that does not prove a rule does not exist.
+- The Lakshadweep setback width and the Maldivian changes of 2024–2025 come from secondary sources.
+- I compared national law only, not local plans, permits or enforcement. Many buildings are older than the rules, so coverage shows design fit, not compliance.
 - The Canary figure rests on 192 low buildings, many on port land, with the 100 m width applied to all of them.
-- Whether the 2019 Lakshadweep change was a relaxation depends on its 2011 island management plans, not yet verified.
+- Whether the 2019 Lakshadweep change was a relaxation depends on its 2011 island management plans, which I have not yet verified.
 """)
 
-for name, cap in (("fig11_policy_density_intensity.png", "Figure 11 — Policy density, intensity and the same 20 m width"),
-                  ("fig12_coastal_policy_timeline.png", "Figure 12 — Coastal rule changes since 1988")):
+for name, cap in (("fig11_policy_density_intensity.png", "Figure 11: policy density, intensity and the same 20 m width"),
+("fig12_coastal_policy_timeline.png", "Figure 12: coastal rule changes since 1988")):
     pth = os.path.join(FIGURES_DIR, name)
     if os.path.exists(pth):
         st.markdown(f"##### {cap}")
@@ -229,7 +229,7 @@ for name, cap in (("fig11_policy_density_intensity.png", "Figure 11 — Policy d
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — paper Sections 3.9–3.10, 4.8–4.9 and 6.8; "
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Paper Sections 3.9–3.10, 4.8–4.9 and 6.8; "
     "every number rerun by scripts/run_all.py</p>",
     unsafe_allow_html=True,
 )

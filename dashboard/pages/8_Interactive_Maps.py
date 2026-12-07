@@ -16,7 +16,7 @@ P = R["primary"]
 
 st.markdown("<h1 style='text-align: center;'>INTERACTIVE MAPS &amp; PLOTS</h1>", unsafe_allow_html=True)
 st.markdown(
-    "<h3 style='text-align: center; color: #1b4332; font-weight: 400;'>Explore the Geospatial Data and Headline Charts Live</h3>",
+    "<h3 style='text-align: center; color: #1b4332; font-weight: 400;'>Explore the Maps and the Main Charts Yourself</h3>",
     unsafe_allow_html=True,
 )
 st.markdown("---")
@@ -43,7 +43,7 @@ st.markdown(f"""
 <div style="background: {PALETTE['card_bg']}; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
     <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">MAP LEGEND</p>
     <p style="color: {PALETTE['text_dark']}; font-size: 0.9rem; margin: 0;">
-        Red — named place at or below 1 m &nbsp;|&nbsp; Yellow — above 1 m &nbsp;|&nbsp;
+        Red: named place at or below 1 m &nbsp;|&nbsp; Yellow: above 1 m &nbsp;|&nbsp;
         Points with no usable elevation are shown separately and left out of the share.
     </p>
 </div>
@@ -66,27 +66,27 @@ st.markdown("---")
 ECO_DATA = {
     "Maldives": {
         "folder": "maldives_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers present. Maldives shows extensive coral reef coverage, a small mangrove area (about 1 km²) and 93 WDPA records.",
+        "observation": "All four ecosystem layers are present. The Maldives has a lot of coral reef, a small mangrove area (about 1 km²) and 93 WDPA records.",
         "layers": ["mangroves", "coral", "wdpa", "boundary"],
     },
     "Fiji": {
         "folder": "fiji_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers present. Fiji has by far the largest mangrove extent (488 km²) and 126 WDPA records, 102 of them Locally Managed Marine Areas.",
+        "observation": "All four ecosystem layers are present. Fiji has by far the largest mangrove extent (488 km²) and 126 WDPA records, 102 of them Locally Managed Marine Areas.",
         "layers": ["mangroves", "coral", "wdpa", "boundary"],
     },
     "Seychelles": {
         "folder": "seychelles_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers present. Seychelles has the largest rise in reef heat stress of the five groups and the most protected coastal zone; at equal weights it narrowly tops the compound score, ahead of the Maldives.",
+        "observation": "All four ecosystem layers are present. Seychelles has the largest rise in reef heat stress of the five groups and the most protected coastal zone. At equal weights it is just ahead of the Maldives on the compound score.",
         "layers": ["mangroves", "coral", "wdpa", "boundary"],
     },
     "Lakshadweep": {
         "folder": "lakshadweep_ecosystem_buffer_webmap",
-        "observation": "Only coral reefs are mapped here — mangroves are genuinely absent (confirmed across multiple data sources), while formal WDPA protected-area data was simply unavailable for Lakshadweep, not confirmed as absent.",
+        "observation": "Only coral reefs are mapped here. There are no mangroves, and I confirmed this in more than one data source. WDPA protected-area data was not available for Lakshadweep, which is not the same as confirming there are no protected areas.",
         "layers": ["coral", "boundary"],
     },
     "Canary Islands": {
         "folder": "canary_ecosystem_buffer_webmap",
-        "observation": "Only protected areas are mapped here — mangroves and coral reefs are genuinely absent, consistent with the Canary Islands' subtropical, volcanic Atlantic geography.",
+        "observation": "Only protected areas are mapped here. There are no mangroves or coral reefs, which fits the Canary Islands' subtropical, volcanic Atlantic setting.",
         "layers": ["wdpa", "boundary"],
     },
 }
@@ -105,13 +105,13 @@ info2 = ECO_DATA[selected_island_eco]
 
 present_layers = info2["layers"]
 legend_html = " &nbsp;|&nbsp; ".join(
-    f"{LEGEND_ITEMS[layer][0]} — {LEGEND_ITEMS[layer][1]}"
+    f"{LEGEND_ITEMS[layer][0]}: {LEGEND_ITEMS[layer][1]}"
     for layer in present_layers
 )
 
 st.markdown(f"""
 <div style="background: {PALETTE['card_bg']}; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-    <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">MAP LEGEND — {selected_island_eco}</p>
+    <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">MAP LEGEND: {selected_island_eco}</p>
     <p style="color: {PALETTE['text_dark']}; font-size: 0.9rem; margin: 0;">{legend_html}</p>
 </div>
 """, unsafe_allow_html=True)
@@ -136,15 +136,15 @@ st.markdown("---")
 ENCROACH_DATA = {
     "Seychelles": {
         "folder": "seychelles_settlement_encroachment_webmap",
-        "observation": "Measured on land pixels only, Seychelles shows no rise in built-up index between 2016 and 2024 (mean change close to zero). An earlier version reported a large rise; it was driven by ocean pixels in the bounding box.",
+        "observation": "On land pixels only, Seychelles shows no rise in the built-up index between 2016 and 2024 (mean change close to zero). My earlier version reported a large rise, but that came from ocean pixels in the bounding box.",
     },
     "Maldives": {
         "folder": "maldives_settlement_encroachment_webmap",
-        "observation": "The only clear rise of the three: a small increase in built-up index on land between 2016 and 2024, concentrated around the Malé urban cluster.",
+        "observation": "The only clear rise of the three. The built-up index on land rose a little between 2016 and 2024, mostly around the Malé urban area.",
     },
     "Fiji": {
         "folder": "fiji_settlement_encroachment_webmap",
-        "observation": "No rise in built-up index on land between 2016 and 2024.",
+        "observation": "No rise in the built-up index on land between 2016 and 2024.",
     },
 }
 
@@ -153,12 +153,12 @@ st.markdown(f"""
 <div style="background: {PALETTE['card_bg']}; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
     <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">MAP LEGEND</p>
     <p style="color: {PALETTE['text_dark']}; font-size: 0.9rem; margin: 0;">
-        Red — strongest relative NDBI increase (top 15% of that island's own pixels) &nbsp;|&nbsp;
-        Blue — strongest relative decrease
+        Red: strongest relative NDBI increase (top 15% of that island's own pixels) &nbsp;|&nbsp;
+        Blue: strongest relative decrease
     </p>
     <p style="color: {PALETTE['text_muted']}; font-size: 0.8rem; margin: 8px 0 0 0; font-style: italic;">
-        Exploratory — shows where the built-up signal shifted most, not a precise area total.
-        The quantified change on land, with intervals, is the table on the Governance & Encroachment page.
+        This map is only for exploring. It shows where the built-up signal shifted most, not a precise area total.
+        The measured change on land, with intervals, is in the table on the Governance & Encroachment page.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -177,7 +177,7 @@ st.markdown(f"""
     <p style="color: {PALETTE['text_dark']}; margin: 0; font-size: 0.95rem;">{info3['observation']}</p>
 </div>
 """, unsafe_allow_html=True)
-st.caption("Built from per-pixel Sentinel-2 NDBI rasters (2016 vs. 2024), clipped to this project's own validated island boundaries. A visual companion to the table on the Governance & Encroachment page, not a replacement for its quantified figure.")
+st.caption("Built from per-pixel Sentinel-2 NDBI rasters (2016 vs. 2024), clipped to my own validated island boundaries. It goes with the table on the Governance & Encroachment page; it does not replace the numbers there.")
 
 st.markdown("---")
 
@@ -198,8 +198,8 @@ st.markdown(f"""
 <div style="background: {PALETTE['card_bg']}; border-left: 5px solid {PALETTE['mint']};
             border-radius: 10px; padding: 10px 14px; margin-top: 10px;">
     <p style="color: {PALETTE['text_muted']}; margin: 0; font-size: 0.82rem; font-style: italic;">
-        Note: historical polygon datasets render here as a static image; the trend itself is fully
-        explorable as an interactive chart in the Interactive Plots section below.
+        Note: the older polygon datasets are shown here as a static image. You can explore the trend itself
+        as an interactive chart on the Explore Trends page.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -211,7 +211,7 @@ st.markdown("### Interactive Plots")
 st.markdown(f"""
 <div style="background: {PALETTE['card_bg']}; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
     <p style="color: {PALETTE['text_dark']}; font-size: 0.9rem; margin: 0;">
-        The four headline charts, hoverable and toggleable instead of locked into a flat image.
+        The four main charts. You can hover over them and switch lines on and off, instead of looking at a flat image.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -234,7 +234,7 @@ else:
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY — Ecosystem buffer and sea-level-rise "
-    "exposure maps built directly in Python (folium); plots built with Plotly</p>",
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY. Ecosystem buffer and sea-level-rise "
+    "exposure maps built in Python (folium); plots built with Plotly</p>",
     unsafe_allow_html=True,
 )
