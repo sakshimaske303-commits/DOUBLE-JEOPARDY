@@ -33,7 +33,7 @@ args = ap.parse_args()
 sc.D = os.path.join(args.root, "data")
 D = sc.D
 SPACING = {"maldives": 30, "lakshadweep": 30, "seychelles": 30, "fiji": 60, "canary": 60}
-WIDTHS = [10, 20, 25, 50, 100, 150, 200, 300, 500]
+WIDTHS = [10, 20, 25, 30, 50, 100, 150, 200, 300, 500]  # 30 m added for Fiji (December 2026)
 MAX_DIST_M = 1000.0
 
 

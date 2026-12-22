@@ -34,7 +34,7 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-BADGE = {"Holds": "#5fd3a6", "Sensitive": "#e2b23a", "Open": "#cfd8e3", "Withdrawn": "#ff8f66"}
+BADGE = {"Holds": "#5fd3a6", "Sensitive": "#e2b23a", "Open": "#cfd8e3", "Withdrawn": "#ff8f66", "Corrected": "#ff8f66"}
 
 
 def rows(items):
@@ -84,7 +84,7 @@ with tab1:
          "(scripts/validation/coral_trend_check.py)."),
         ("Sensitive", "Governance, leave one out",
          f"r = {G['r']:.2f} on four island groups. Removing Seychelles alone moves it to {G['loo_no_sey']:.2f}. "
-         "With n = 4 this is a description, not a test."),
+         "Because one island flips it, I no longer report a correlation, only the four values."),
     ]
     if SB is not None:
         s_all = SB.loc[("Seychelles", "all"), "low_outside_every_setback_pct"]
@@ -107,15 +107,23 @@ with tab1:
          "20, 25 or 100 m line (scripts/validation/setback_distance_check.py)."),
         ("Holds", "Boundary reader",
          "The setback script's own GeoPackage reader gives the same land areas as GeoPandas for all five island groups."),
-        ("Open", "Shoreline and legal line",
-         "I measured setback distances to the edge of the island outlines, not to the legal high water mark. That adds some tens "
-         "of metres of error, which is small next to medians of 80–136 m. I compared national law only, not local plans or enforcement."),
+        ("Sensitive", "Shoreline and legal line",
+         "I measured setback distances to the edge of the island outlines, not to the legal high water mark. The medians of "
+         "80–136 m hardly move, but the coverage shares do: with the legal line 10 m inland they roughly double on the atolls "
+         "(Maldives 5.2% to 11.2%, Lakshadweep 6.8% to 12.8%). Under every check most low buildings stay landward of the line "
+         "(data/setback_sensitivity.csv). I did not observe permits or enforcement."),
+        ("Corrected", "Legal coding of the Maldives and Fiji",
+         "I had coded both as having no setback. Published sources show a 20 m setback in Maldivian island Land Use Plans "
+         "(Gussmann and Hinkel 2021) and a 30 m building line in Fijian regional plans. Seychelles' 2024 stilt rule and the 2024 "
+         "annulment of Spain's Real Decreto 668/2022 were also missing. Corrected in December 2026 (Development Log Entry 20)."),
         ("Open", "Data coverage",
          "Fiji's buildings come from OpenStreetMap only. 4,478 Maldivian buildings fall outside the island outlines. "
+         "In the Maldives 36% of buildings within 20 m of the outline have no usable height, many on newly reclaimed land. "
          "The Lakshadweep setback width comes from secondary sources, and the reef heat stress record ends in 2020."),
         ("Open", "Policy coding",
          "I coded everything alone, so there is no inter-coder reliability check. Each value has its source and verification level. "
-         "The Lakshadweep width and the Maldivian changes of 2024–2025 come from secondary sources."),
+         "The Lakshadweep and Maldivian setbacks and the Maldivian changes of 2024–2025 come from secondary sources, "
+         "and the legal force of Fiji's 30 m line is unclear."),
     ]
     rows(checks)
 
@@ -153,7 +161,9 @@ with tab3:
 | Land-area validation | Not reproducible from the boundary files | Recomputed in EPSG:6933, all within 4% | New validation script |
 | Coastal setbacks | Not analysed | Building-level analysis, about 1.35 million footprints | Policy extension (paper Sections 3.9, 4.8) |
 | Independent checks | – | Coral p-values and setback distances recomputed independently; both hold | Validation (Development Log Entry 19) |
-| Coastal policy coding | Not analysed | Six instrument types, setback intensity, 23 dated rule changes, V-Dem regime scores | Policy extension (paper Sections 3.10, 4.9) |
+| Coastal policy coding | Not analysed | Six instrument types, setback intensity, dated rule changes (27 since December 2026) | Policy extension (paper Sections 3.10, 4.9) |
+| Maldives and Fiji setbacks | "No setback" | 20 m (Maldives) and 30 m (Fiji) | Found in published sources after an independent review (Development Log Entry 20) |
+| Setback sensitivity | "Not sensitive" to the shoreline | Legal line moved, nearest wall, thresholds, missing heights, base rate, sampling interval | Shares move by several points; most low buildings stay landward |
 | run_all.py | Ended "Finished" even if a step failed | Reports COMPLETE or PARTIAL RUN and exits with an error code | Old outputs cannot pass as new |
 """)
     st.caption("Full record: paper/DJ_Development_Log.md, Entries 15–20.")

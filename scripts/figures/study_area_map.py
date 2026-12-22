@@ -16,8 +16,13 @@ LAYERS = {
     "mangrove": "data/mangroves/gmw_2020_by_island/{}_mangroves_2020.gpkg",
 }
 STYLE = {"land": dict(facecolor="#e8e2d0", edgecolor="#333333", linewidth=0.6),
-         "coral": dict(facecolor="#f08080", edgecolor="none", alpha=0.8),
-         "mangrove": dict(facecolor="#2e8b57", edgecolor="none")}
+         "coral": dict(facecolor="#f08080", edgecolor="#c0392b", linewidth=0.5, alpha=0.9),
+         # mangrove patches are small at this scale, so a thick outline keeps them visible
+         "mangrove": dict(facecolor="#2e8b57", edgecolor="#145a32", linewidth=1.6)}
+# a few main islands or capitals, to orient readers
+PLACES = {"maldives": [(73.51, 4.18, "Malé")], "lakshadweep": [(72.64, 10.57, "Kavaratti")],
+          "seychelles": [(55.47, -4.68, "Mahé")], "fiji": [(178.0, -17.85, "Viti Levu"), (179.2, -16.55, "Vanua Levu")],
+          "canary": [(-16.6, 28.27, "Tenerife"), (-15.6, 27.95, "Gran Canaria"), (-13.65, 29.0, "Lanzarote", (-62, 6))]}
 
 
 def load_rings(path):
@@ -80,7 +85,11 @@ def draw_panel(ax, island, title, basin, loaders):
         if patches:
             ax.add_collection(PatchCollection(patches, **STYLE[k]))
     pts = wrap(loaders["points"](f"data/settlements/{island}_settlements_clean.gpkg"), island)
-    ax.scatter(pts[:, 0], pts[:, 1], s=1.2, color="#1f3b73", alpha=0.6, zorder=3, linewidths=0)
+    ax.scatter(pts[:, 0], pts[:, 1], s=0.5, color="#1f3b73", alpha=0.35, zorder=3, linewidths=0)
+    for lon, lat, name, *off in PLACES.get(island, []):
+        x = lon + 360 if (island == "fiji" and lon < 0) else lon
+        ax.annotate(name, (x, lat), xytext=off[0] if off else (6, 4), textcoords="offset points", fontsize=8, fontstyle="italic", zorder=5,
+                    bbox=dict(fc="white", ec="none", alpha=0.7, pad=0.5))
 
     # Extent from the settlement points (land files can contain large clipping
     # polygons, e.g. OSM land polygons around the antimeridian for Fiji).
@@ -105,12 +114,16 @@ def draw_panel(ax, island, title, basin, loaders):
     km_per_deg = 111.32 * np.cos(np.radians(lat_mid))
     span_km = (x1 - x0 + 2 * padx) * km_per_deg
     bar_km = [v for v in [5, 10, 20, 25, 50, 100, 200, 250, 500] if v <= span_km / 4][-1]
-    bx, by = x0 - padx * 0.4, y0 - pady * 0.55
-    ax.plot([bx, bx + bar_km / km_per_deg], [by, by], color="black", linewidth=2.5)
-    ax.text(bx + bar_km / km_per_deg / 2, by + pady * 0.15, f"{bar_km} km", ha="center", fontsize=7)
-    ax.annotate("N", xy=(0.95, 0.93), xytext=(0.95, 0.80), xycoords="axes fraction",
+    # scale bar and north arrow in axes fraction, inside the frame, bottom right
+    (ax0, ax1), (ay0, ay1) = ax.get_xlim(), ax.get_ylim()
+    bw = bar_km / km_per_deg
+    bx, by = ax1 - (ax1 - ax0) * 0.06 - bw, ay0 + (ay1 - ay0) * 0.05
+    ax.plot([bx, bx + bw], [by, by], color="black", linewidth=2.5, zorder=6)
+    ax.text(bx + bw / 2, by + (ay1 - ay0) * 0.02, f"{bar_km} km", ha="center", fontsize=7, zorder=6,
+            bbox=dict(fc="white", ec="none", alpha=0.7, pad=0.5))
+    ax.annotate("N", xy=(0.06, 0.95), xytext=(0.06, 0.83), xycoords="axes fraction",
                 ha="center", fontsize=9, fontweight="bold", arrowprops=dict(arrowstyle="-|>", color="black"))
-    ax.set_title(f"{title}\n{basin} · {len(pts)} OSM settlement points", fontsize=9.5)
+    ax.set_title(f"{title}\n{basin} · {len(pts)} OSM named places", fontsize=9.5)
 
 
 def make_figure(loaders):
@@ -122,11 +135,11 @@ def make_figure(loaders):
     for label, key in [("Land (OSM coastline, validated)", "land"), ("Coral reef (mapped)", "coral"),
                        ("Mangrove (GMW 2020)", "mangrove")]:
         leg.add_patch(plt.Rectangle((0, 0), 0, 0, label=label, **{k: v for k, v in STYLE[key].items() if k != "linewidth"}))
-    leg.scatter([], [], s=12, color="#1f3b73", label="Settlement point (OpenStreetMap)")
+    leg.scatter([], [], s=12, color="#1f3b73", alpha=0.5, label="Named place (OpenStreetMap)")
     leg.legend(loc="center", fontsize=10, frameon=False, title="Study areas, WGS84", title_fontsize=11)
     fig.suptitle("DOUBLE JEOPARDY study areas: five island groups in three ocean basins", fontsize=14, fontweight="bold")
     fig.text(0.5, 0.01, "Sources: OpenStreetMap contributors (ODbL); Global Mangrove Watch v3 (Bunting et al. 2022); "
-             "coral layers as listed in DATA_SOURCES_AND_LICENSES.md", ha="center", fontsize=8, color="gray")
+             "coral layers as listed in DATA_SOURCES_AND_LICENSES.md. Scale bars differ between panels.", ha="center", fontsize=8, color="gray")
     plt.tight_layout(rect=(0, 0.02, 1, 0.96))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fig.savefig(OUT, dpi=200)

@@ -27,11 +27,13 @@ st.markdown(
 st.markdown("---")
 
 st.markdown("""
-### The Research Question
+### The Research Questions
 
-Across five island groups in three ocean basins, how many people live on land at or below 1 m,
-how have reef heat stress and mangrove extent changed between 1996 and 2020, and does combining
-exposure with reef heat stress change how the islands rank?
+**Policy design.** Are the coastal setbacks of the five governments drawn where the low-lying buildings and land
+stand, and do counts of coastal rules track that fit?
+
+**Exposure and ecosystems.** How many people live on land at or below 1 m, how have reef heat stress and mangrove
+extent changed between 1996 and 2020, and does combining exposure with reef heat stress change how the islands rank?
 """)
 
 st.markdown("---")
@@ -114,17 +116,17 @@ with col3:
     """)
 
 st.info("""
-**Policy extension: coastal setbacks (descriptive, RQ2).** Are the setbacks in national law (Canary Islands 100 m,
-Seychelles 25 m, Lakshadweep 20 m, none for inhabited land in the Maldives and Fiji) drawn where the buildings at or
+**Policy extension: coastal setbacks (descriptive, RQ2).** Are the setbacks in law and plans (Canary Islands 100 m,
+Seychelles 25 m, Lakshadweep 20 m, Maldives 20 m in island land use plans, Fiji 30 m in regional plans) drawn where the buildings at or
 below 1 m stand? I checked this on about 1.35 million building footprints. I classified the coastal instruments with
 Hood's NATO scheme, and the Maldives–Lakshadweep pair is the closest the sample has to a most similar comparison.
 """)
 
 st.info("""
 **Policy extension: coastal policy coding (descriptive).** How many coastal rules do the five governments have, how
-demanding are they, and do those counts track whether the rules fit the low-lying land? From the legal texts I coded six
-instrument types (policy density), the setback width (intensity), and 23 dated rule changes since 1988, each marked as
-expansion, dismantling or a shift between levels of government. The V-Dem electoral democracy index gives the political setting.
+demanding are they, and do those counts track whether the rules fit the low-lying land? From legal texts, official
+summaries and secondary sources I coded six instrument types (policy density), the setback width (intensity), and 27
+dated rule changes since 1988, each marked as expansion, dismantling, a shift between levels of government or annulment by a court.
 """)
 
 st.markdown("---")
@@ -152,6 +154,6 @@ st.markdown("""
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY: Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions</p>",
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY: Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions</p>",
     unsafe_allow_html=True,
 )

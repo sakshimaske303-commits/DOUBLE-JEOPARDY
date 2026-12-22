@@ -38,12 +38,12 @@ st.markdown("""
 Five governments regulate five low island groups facing the same rising sea. This page compares their coastal
 policy in four steps. First, how the comparison is set up. Second, which instruments each government uses. Third,
 how many instruments there are and how demanding they are, set against whether a distance rule can fit the
-low-lying land (**policy design**). Fourth, how the rules changed over time, and under which political setting.
+low-lying land (**policy design**). Fourth, how the rules changed over time.
 """)
 
 c1, c2, c3, c4 = st.columns(4)
 for col, big, small in ((c1, "5", "governments compared"), (c2, "6", "instrument types coded per government"),
-                        (c3, "23", "dated rule changes, 1988–2025"), (c4, "1.35 M", "buildings the rules are set against")):
+                        (c3, "27", "dated rule changes, 1988–2025"), (c4, "1.35 M", "buildings the rules are set against")):
     col.markdown(f"""
     <div style="background:{PALETTE['card_bg']}; border:1px solid rgba(34,211,238,0.35); border-radius:12px;
                 padding:16px; text-align:center;">
@@ -61,7 +61,6 @@ st.markdown("""
 | **Multi-level governance** | EU, national and regional levels in the Canary Islands; national rules for a Union Territory in Lakshadweep; national governments with island councils in the Maldives |
 | **Instruments** | Hood's NATO tools (Nodality, Authority, Treasure, Organisation); policy density and intensity (Knill, Schulze and Tosun 2012) |
 | **Design fit** | Share of buildings at or below 1 m within each setback, and within the same 20 m width on every island. Not a policy outcome: many buildings predate the rules |
-| **Political setting** | V-Dem electoral democracy index in the year of each rule change; descriptive only |
 """)
 
 # ---------------- 2. Instruments ----------------
@@ -72,14 +71,20 @@ st.markdown("""
 | Canary Islands | Spain · EU outermost region | 100 m; 20 m on land already urban in 1988 (Ley 22/1988 de Costas) | Natura 2000 sites and national parks (Authority) |
 | Seychelles | Independent state | 25 m from the high water mark; 10 m with permission (S.I. 91 of 2023) | Marine Spatial Plan (Authority), financed through a 2016 debt-for-nature swap (Treasure) |
 | Lakshadweep | India · Union Territory | 20 m no development zone (ICRZ Notification 2019, secondary sources) | none in WDPA |
-| Maldives | Independent state | none for inhabited islands; 5 m on resort islands | protected areas and UNESCO-MAB zones (Authority) |
-| Fiji | Independent state | none found | locally managed marine areas (Organisation, co-management) |
+| Maldives | Independent state | at least 20 m around inhabited islands in island Land Use Plans, often not enforced (Gussmann and Hinkel 2021); 5 m on resort islands | protected areas and UNESCO-MAB zones; 20 m coastal vegetation belt (Authority) |
+| Fiji | Independent state | 30 m from the high water mark in regional plans, can be relaxed; national basis not confirmed | locally managed marine areas (Organisation, co-management) |
+""")
+st.caption("The Maldivian and Fijian setbacks were first coded \"not found\" and were corrected in December 2026 after an "
+           "independent review. Seychelles (stilts at least 1 m high within 100 m of soft coasts, 2024) and the Maldives "
+           "(ground level raised 0.6 m) also have rules written in height, which I recorded but did not test.")
+st.markdown("""
 """)
 
 # ---------------- 3. Density, intensity, reach ----------------
 st.markdown("### 3. Instrument Counts and Design Fit")
 st.markdown("""
-I coded each government's coastal rules in force in October 2026 by hand, from the legal texts. **Policy density**
+I coded each government's coastal rules in force in October 2026 by hand, from legal texts, official summaries and
+secondary sources (10 of 40 values rest on a primary legal text). **Policy density**
 counts six instrument types. **Setback intensity** is the setback width, averaged over built-up and other land and
 divided by 100 m. Both are policy outputs. I set them next to the share of buildings at or below 1 m within 20 m of
 the shore, the same width on every island. That shows whether a distance rule can fit the low land at all.
@@ -128,7 +133,7 @@ else:
     st.warning(f"""
     **Instrument counts do not track design fit.** Lakshadweep has {int(lak['density'])} of the 6 instrument types and a
     20 m zone covering {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings. The Maldives has {int(mal['density'])}
-    and no setback, and the same 20 m width would cover {mal['low_within_20m_pct']:.1f}% there. To cover three in four low
+    and the same 20 m width, which covers {mal['low_within_statutory_setback_pct']:.1f}% there. To cover three in four low
     buildings, a setback would need
     {P.loc[['lakshadweep', 'seychelles', 'fiji', 'maldives'], 'setback_for_75pct_low_m'].min():.0f}–{P.loc[['lakshadweep', 'seychelles', 'fiji', 'maldives'], 'setback_for_75pct_low_m'].max():.0f} m
     on these islands, against {P.loc['canary', 'setback_for_75pct_low_m']:.0f} m in the Canary Islands.
@@ -144,25 +149,18 @@ else:
     n = t["direction"].value_counts()
     st.markdown(f"""
     Of {len(t)} dated changes, {n.get('expansion', 0)} added or tightened rules, {n.get('dismantling', 0)} relaxed them
-    and {n.get('reallocation', 0)} moved competence between levels of government. Spain's 2013 reform extended
+    and {n.get('reallocation', 0)} moved competence between levels of government. One expansion, Spain's Real Decreto
+    668/2022, was annulled by the Supreme Court in January 2024. Spain's 2013 reform extended
     coastal concessions and removed 12 settlements from the public domain. In the Maldives, a 2024 amendment allowed
     reclamation in previously protected areas, and in 2025 the Environmental Protection Agency was replaced by an
     authority under ministerial control. In 2023 Spain transferred coastal management functions to the Canary Islands
     government.
     """)
     mark = {"expansion": ("triangle-up", "#2b8cbe"), "dismantling": ("triangle-down", "#ef3b2c"),
-            "reallocation": ("diamond", "#9e9ac8"), "reform": ("circle", "#969696"), "implementation": ("circle", "#d9d9d9")}
+            "reallocation": ("diamond", "#9e9ac8"), "reform": ("circle", "#969696"), "implementation": ("circle", "#d9d9d9"),
+            "annulment": ("x", "#ffffff")}
     rowpos = {j: i for i, j in enumerate(ORDER[::-1])}
     fig2 = go.Figure()
-    vdem_path = os.path.join(DATA, "regime", "vdem_electoral_democracy.csv")
-    if os.path.exists(vdem_path):
-        v = pd.read_csv(vdem_path)
-        for j, i in rowpos.items():
-            s = v[v["jurisdiction"] == j]
-            fig2.add_trace(go.Scatter(x=s["year"], y=i - 0.35 + 0.7 * s["electoral_democracy_vdem"], mode="lines",
-                                      line=dict(color="rgba(200,200,200,0.45)", width=1.5), showlegend=False,
-                                      customdata=s["electoral_democracy_vdem"],
-                                      hovertemplate=LAB[j] + " %{x}: V-Dem %{customdata:.2f}<extra></extra>"))
     for d, (sym, c) in mark.items():
         s = t[t["direction"] == d]
         if s.empty:
@@ -176,21 +174,12 @@ else:
                        xaxis=dict(range=[1986, 2027], dtick=5),
                        legend=dict(orientation="h", y=1.08, x=0))
     st.plotly_chart(fig2, use_container_width=True)
-    st.caption("Grey line in each row: V-Dem electoral democracy index of the national government (0 at the bottom of the row, 1 at the top). "
-               "Hover a marker for the instrument and what changed.")
-    if "electoral_democracy_at_change" in t:
-        st.info("""
-        **Regime type does not sort the changes.** Rules were added under V-Dem electoral democracy scores from 0.13
-        (Fiji, 2011, under military rule) to 0.89 (Spain, 1988), and relaxed at 0.88 (Spain) and 0.56–0.58 (Maldives).
-        With five countries this is a description, not a test.
-        """)
+    st.caption("Hover a marker for the instrument and what changed. The cross marks the 2024 annulment of Spain's Real Decreto 668/2022.")
     pick = st.selectbox("Show the changes for", ["All"] + [LAB[j] for j in ORDER])
     t["Jurisdiction"] = t["jurisdiction"].map(LAB)
     if pick != "All":
         t = t[t["Jurisdiction"] == pick]
     cols = ["Jurisdiction", "date", "instrument", "direction", "change", "verification"]
-    if "electoral_democracy_at_change" in t:
-        cols.insert(5, "electoral_democracy_at_change")
     st.dataframe(t[cols].rename(columns={"date": "Date", "instrument": "Instrument", "direction": "Direction",
                                          "change": "What changed", "verification": "Source level",
                                          "electoral_democracy_at_change": "V-Dem"}),
@@ -201,11 +190,11 @@ st.markdown("### 5. What It Means for Coastal Policy")
 st.success("""
 **Policy brief: distance rules do not fit atolls**
 
-1. **Set height requirements on atolls and low islands.** Minimum floor or ground levels apply to low buildings wherever they stand.
-2. **Test proposed rules against where buildings stand.** Use open building footprints and bare-earth elevation.
-3. **Use bare-earth elevation data on forested islands.** Surface models can understate exposure five to eight times.
-4. **Check instrument counts against design fit.** Counting laws can rank a government highly even when its rules are drawn where few people at risk live.
-5. **Track amendments over time.** Exemptions and longer concessions weaken protection without repealing any rule.
+1. **Evaluate and extend the height rules that already exist.** Seychelles' 1 m stilt rule and the Maldivian 0.6 m ground level apply to new buildings wherever their rules reach. I did not test them, and their costs are not measured.
+2. **Keep the setback for what it does well.** The shoreline strip protects beaches, access and the area hit first by waves and erosion.
+3. **Test proposed rules against where buildings stand.** Use open building footprints and bare-earth elevation, and repeat the check with the legal reference line.
+4. **Use bare-earth elevation data on forested islands.** Surface models can understate exposure five to eight times.
+5. **Check instrument counts against design fit, and track amendments.** Counting laws can rank a government highly even when its rules cover few low buildings.
 
 The full two-page brief opens from the documentation viewer on the home page.
 """)
@@ -214,8 +203,10 @@ st.markdown("##### Limits")
 st.markdown("""
 - I did the coding alone. Every value has its source and verification level, so anyone can recheck it.
 - "Not found" is coded 0, but that does not prove a rule does not exist.
-- The Lakshadweep setback width and the Maldivian changes of 2024–2025 come from secondary sources.
-- I compared national law only, not local plans, permits or enforcement. Many buildings are older than the rules, so coverage shows design fit, not compliance.
+- "Not found" already failed twice: the Maldivian and Fijian setbacks were first coded "not found".
+- The Lakshadweep and Maldivian setbacks and the Maldivian changes of 2024–2025 come from secondary sources, and the legal force of Fiji's 30 m line is unclear.
+- The setback test covers low ground only, not erosion, waves, access, costs or who pays.
+- I did not observe permits or enforcement. Many buildings are older than the rules, so coverage shows design fit, not compliance.
 - The Canary figure rests on 192 low buildings, many on port land, with the 100 m width applied to all of them.
 - Whether the 2019 Lakshadweep change was a relaxation depends on its 2011 island management plans, which I have not yet verified.
 """)

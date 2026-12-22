@@ -192,7 +192,7 @@ def fig4_coral_trends():
     axes[0].text(0.995, 0.92, "dots: annual maximum; dotted lines: NOAA alert levels 4 and 8 °C-weeks; "
                  "shaded: the two comparison periods", transform=axes[0].transAxes, ha="right", fontsize=8, color="gray")
     axes[-1].set_xlabel("Date", fontsize=11)
-    fig.suptitle("Coral Thermal Stress (Degree Heating Weeks), 1996–2020", fontsize=13, fontweight="bold")
+    fig.suptitle("Reef Heat Stress (Degree Heating Weeks), 1996–2020", fontsize=13, fontweight="bold")
     source_caption(fig, "DOUBLE JEOPARDY — NOAA Coral Reef Watch daily 5 km DHW v3.1, sampled every 30 days; "
                         "test: correlated seasonal Mann-Kendall (Hirsch and Slack 1984) on calendar-month means")
     plt.tight_layout(rect=(0, 0.02, 1, 0.97))
@@ -247,61 +247,40 @@ def fig5_mangrove_extent():
 # Makes the paper's Figure 6 — Governance Alignment (Vulnerability vs WDPA coverage)
 # ------------------------------------------------------------------
 def fig6_governance_alignment():
+    """Paper Figure 7: the four island groups with a WDPA record, shown side by side as two bar
+    panels (compound score and protected share of the coastal zone). With n = 4 no correlation is
+    reported and no scatter is drawn, so the figure cannot suggest a trend."""
     df = pd.read_csv("data/governance_alignment_test.csv")
-
-    # Lakshadweep has no WDPA record: plotted hollow and left out of the correlation.
     is_excluded = df.get("excluded_from_correlation", pd.Series([False] * len(df))).astype(bool)
-    corr_df = df[~is_excluded]
+    inc = df[~is_excluded].copy()
+    inc["label"] = inc["island"].str.title().replace({"Canary": "Canary Islands"})
+    inc = inc.sort_values("vulnerability_score", ascending=True)
+    colors = [ISLAND_COLOR[l] for l in inc["label"]]
+    ycol = "pct_coastal_zone_protected" if "pct_coastal_zone_protected" in inc.columns else "wdpa_ratio"
 
-    r, p = stats.pearsonr(corr_df["vulnerability_score"], corr_df["wdpa_ratio"])
-    n = len(corr_df)
-    z = np.arctanh(r)
-    se = 1 / np.sqrt(n - 3)
-    ci_low, ci_high = np.tanh(z - 1.96 * se), np.tanh(z + 1.96 * se)
-
-    fig, ax = plt.subplots(figsize=(10, 7))
-
-    included = df[~is_excluded]
-    excluded = df[is_excluded]
-
-    included_colors = [ISLAND_COLOR[i.title().replace("Canary", "Canary Islands")] for i in included["island"]]
-    ax.scatter(included["vulnerability_score"], included["wdpa_ratio"], s=140, c=included_colors,
-               edgecolor=EDGE, linewidth=1, zorder=3, label=f"Islands with WDPA data (n={n})")
-
-    # Islands without WDPA data are NOT plotted (plotting them at y = 0 read as
-    # "no protection"); they are listed in a note instead.
-    for _, row in included.iterrows():
-        label = row["island"].title().replace("Canary", "Canary Islands")
-        ax.annotate(label, (row["vulnerability_score"], row["wdpa_ratio"]),
-                    textcoords="offset points", xytext=(8, 6), fontsize=10, fontweight="bold", color=EDGE)
-    if len(excluded):
-        names = ", ".join(i.title() for i in excluded["island"])
-        ax.text(0.99, 0.02, f"Not shown (no WDPA data): {names}", transform=ax.transAxes,
-                ha="right", fontsize=9, color="#888888")
-
-    # No fitted line: with n = 4 a regression line suggests a relationship the data cannot support.
-
-    ax.set_xlabel("Compound Vulnerability Score", fontsize=11)
-    if "pct_coastal_zone_protected" in df.columns:
-        ax.set_ylabel("Share of 10 km coastal zone protected (%, WDPA, dissolved)", fontsize=11)
-    else:
-        ax.set_ylabel("WDPA area in 10 km coastal zone / land area (ratio)", fontsize=11)
-    ax.set_title(
-        "Governance Alignment: Risk vs. Protected-Area Coverage\n"
-        f"Descriptive only: n = {n} islands; Pearson r = {r:.2f}, 95% CI [{ci_low:.2f}, {ci_high:.2f}]",
-        fontsize=13, fontweight="bold", pad=15
-    )
-    ax.legend(loc="upper left", fontsize=9, framealpha=0.9)
-    ax.grid(alpha=0.3)
-
-    source_caption(fig, "DOUBLE JEOPARDY — Source: World Database on Protected Areas (WDPA), "
-                         "10km coastal buffer; compound vulnerability score (this study)")
-    plt.tight_layout()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
+    y = np.arange(len(inc))
+    a1.barh(y, inc["vulnerability_score"], color=colors, height=0.6)
+    a2.barh(y, inc[ycol], color=colors, height=0.6)
+    for yi, (v, w) in enumerate(zip(inc["vulnerability_score"], inc[ycol])):
+        a1.text(v + 0.015, yi, f"{v:.2f}", va="center", fontsize=10)
+        a2.text(w + 1.5, yi, f"{w:.1f}%", va="center", fontsize=10)
+    a1.set_yticks(y); a1.set_yticklabels(inc["label"], fontsize=11)
+    a1.set_xlim(0, 0.75); a2.set_xlim(0, 90)
+    a1.set_title("Compound score (exposure and reef heat stress, 0–1)", fontsize=11, loc="left")
+    a2.set_title("Share of 10 km coastal zone protected (%)", fontsize=11, loc="left")
+    for a in (a1, a2):
+        a.spines[["top", "right"]].set_visible(False); a.grid(axis="x", alpha=0.3)
+    names = ", ".join(i.title() for i in df[is_excluded]["island"])
+    fig.suptitle("Protected-area coverage next to the compound score: four island groups, described only",
+                 fontsize=12.5, fontweight="bold", x=0.01, ha="left")
+    source_caption(fig, "Source: World Database on Protected Areas (June 2026), 10 km coastal zone, overlaps merged; "
+                        f"compound score (this study). Not shown (no WDPA record): {names}. No correlation is reported for n = 4.")
+    plt.tight_layout(rect=(0, 0.05, 1, 0.95))
     out = os.path.join(OUT_DIR, "fig6_governance_alignment.png")
     plt.savefig(out, dpi=200)
     plt.close(fig)
     print(f"Saved: {out}")
-    print(f"  Governance correlation: r={r:.3f}, p={p:.3f}, 95% CI=[{ci_low:.2f}, {ci_high:.2f}] (n={n})")
 
 
 # ------------------------------------------------------------------
@@ -326,7 +305,7 @@ def fig7_weighting_sensitivity():
 
     ax.set_xlabel(f"Exposure weight (%), share of {'people' if measure == 'people' else 'named places'} at or below 1 m"
                   "  —  remainder: change in reef heat stress", fontsize=10.5)
-    ax.set_ylabel("Compound Vulnerability Score (normalized, 0–1)", fontsize=11)
+    ax.set_ylabel("Compound score: exposure and reef heat stress (0–1)", fontsize=11)
     tops = []
     for w in weights:
         sc = {i: slr_norm[i] * w + coral_norm[i] * (1 - w) for i in ISLAND_ORDER}
@@ -335,17 +314,17 @@ def fig7_weighting_sensitivity():
     subtitle = ("Top-ranked island changes: " + "; ".join(changes)) if changes else \
         f"{tops[0]} is top at every weight (expected if it is highest on both inputs)"
     ax.set_title(
-        "Compound Vulnerability Score — Weighting Sensitivity\n" + subtitle,
+        "Compound Score (Exposure and Reef Heat Stress): Weighting Sensitivity\n" + subtitle,
         fontsize=13, fontweight="bold", pad=15
     )
     ax.set_xlim(0, 100)
     ax.set_ylim(-0.05, 1.05)
     ax.grid(alpha=0.3)
-    ax.legend(loc="center left", fontsize=10, frameon=True)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=10, frameon=False)
 
     source_caption(fig, "DOUBLE JEOPARDY — compound_vulnerability_scores.csv (this study); each input min-max scaled "
                         "across the five islands; Canary Islands: no mapped reef, coral input 0")
-    plt.tight_layout()
+    plt.tight_layout(rect=(0, 0.03, 1, 1))
     out = os.path.join(OUT_DIR, "fig7_weighting_sensitivity_curve.png")
     plt.savefig(out, dpi=200)
     plt.close(fig)

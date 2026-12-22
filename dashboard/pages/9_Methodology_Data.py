@@ -89,9 +89,8 @@ with col2:
     with r5a:
         st.markdown("- **Population**: WorldPop 2020")
         st.markdown("- **Buildings**: Overture Maps 2026-08-19.0 (OpenStreetMap, Google, Microsoft, Esri, IGN España)")
-        st.markdown("- **Coastal setbacks**: Ley 22/1988 de Costas; Seychelles S.I. 91 of 2023; ICRZ Notification 2019; Maldives tourism environment regulation")
-        st.markdown("- **Coastal policy coding**: legal texts and official summaries for the five governments, coded by hand (data/policy_coding/, with codebook and sources)")
-        st.markdown("- **Regime type**: V-Dem electoral democracy index v16, via Our World in Data")
+        st.markdown("- **Coastal setbacks**: Ley 22/1988 de Costas; Seychelles S.I. 91 of 2023; ICRZ Notification 2019; Maldivian island Land Use Plans (Gussmann and Hinkel 2021); Fijian regional plans (TLTB Greater West Regional Plan)")
+        st.markdown("- **Coastal policy coding**: legal texts, official summaries and secondary sources for the five governments, coded by hand (data/policy_coding/, with codebook, sources and verification levels)")
     with r5b:
         proof_popover("05_population_exposure_vscode.png", "population_weighted_exposure.py open in VS Code — computes what % of each island's population (not just settlements) lives at or below the 1m sea-level-rise threshold.")
     r4a, r4b = st.columns([0.88, 0.12])
@@ -149,9 +148,8 @@ hl1, hl2 = st.columns([0.94, 0.06])
 with hl1:
     st.warning(f"""
     **Small sample size.** Four island groups have a usable protected-area record (Lakshadweep has none in the
-    WDPA extract). Across them, coastal protection and the compound score are unrelated (r = {G['r']:.2f},
-    95% interval {G['lo']:.2f} to {G['hi']:.2f}), and removing Seychelles alone moves r to {G['loo_no_sey']:.2f}.
-    With n = 4 this describes these islands; it is not a test that could generalise. My first version
+    WDPA extract). A correlation across them would be r = {G['r']:.2f}, but removing Seychelles alone moves it to
+    {G['loo_no_sey']:.2f}, so I report only the four values. They describe these islands; they are not a test that could generalise. My first version
     reported r = 0.965, p = 0.035. That came from counting overlapping sites twice and dividing by land area.
     """)
 with hl2:
@@ -159,17 +157,19 @@ with hl2:
 
 st.warning("""
 **Setbacks are measured from the island outline, not the legal line.** I measured distances to the edge of the
-island polygons, not to the high water mark or vegetation line, so they can be off by some tens of metres. I
-compared national law only, not local plans or enforcement. The Lakshadweep width comes from secondary sources,
+island polygons, not to the high water mark or vegetation line, so they can be off by some tens of metres, and the
+coverage shares move with that: with the line 10 m inland they roughly double on the atolls. I did not observe permits
+or enforcement. The Lakshadweep and Maldivian widths come from secondary sources,
 Fiji's buildings come from OpenStreetMap only, and many low buildings in Seychelles and Fiji sit on DeltaDTM cells
 below 0 m, so every setback number is also reported without them.
 """)
 
 st.warning("""
 **I coded the policies alone.** Every coded value has its legal basis, source and verification level, so anyone
-can recheck it. "Not found" is coded 0, but that does not prove a rule does not exist. The Lakshadweep setback
-width and the Maldivian changes of 2024–2025 come from secondary sources. V-Dem scores describe the national
-government, so the Canary Islands and Lakshadweep carry Spain's and India's scores.
+can recheck it. "Not found" is coded 0, but that does not prove a rule does not exist: I first coded the Maldivian
+and Fijian setbacks as "not found", and both were later found in published sources. The Lakshadweep and Maldivian
+setbacks and the Maldivian changes of 2024–2025 come from secondary sources, and the legal force of Fiji's 30 m line
+is unclear.
 """)
 
 st.info("""
@@ -209,6 +209,6 @@ except FileNotFoundError:
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY: Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions</p>",
+    "<p class='caption-text' style='text-align:center;'>DOUBLE JEOPARDY: Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions</p>",
     unsafe_allow_html=True,
 )

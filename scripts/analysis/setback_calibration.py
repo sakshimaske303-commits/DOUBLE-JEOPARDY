@@ -3,13 +3,22 @@ stand landward of each statutory setback.
 
 Run from the repository root:
     python scripts/analysis/setback_calibration.py
+    python scripts/analysis/setback_calibration.py --from-saved   # reuse data/buildings/*_buildings_setback.csv.gz
+The second form skips the distance and elevation step and rebuilds the summary, curve and figure from the
+building tables written by the first form. It gives the same numbers.
+
+Statutory setbacks (see data/policy_coding/coastal_policy_coding.csv):
+    Canary Islands 100 m (20 m on land urban in 1988), Seychelles 25 m, Lakshadweep 20 m,
+    Maldives 20 m (Land Use Plan guideline for inhabited islands), Fiji 30 m (building line in regional plans).
 """
 import sys, os, glob, re, struct, sqlite3, numpy as np, pandas as pd
 from PIL import Image
 from matplotlib.path import Path
 from scipy.spatial import cKDTree
 Image.MAX_IMAGE_PIXELS = None
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+FROM_SAVED = "--from-saved" in sys.argv
+ROOT = ARGS[0] if ARGS else "."
 D = os.path.join(ROOT, "data")
 PLOTS = os.path.join(ROOT, "outputs", "plots")
 ISLANDS = ["maldives", "lakshadweep", "seychelles", "fiji", "canary"]
@@ -17,7 +26,7 @@ LABEL = {"maldives": "Maldives", "lakshadweep": "Lakshadweep", "seychelles": "Se
          "fiji": "Fiji", "canary": "Canary Islands"}
 COLOR = {"maldives": "#2c7fb8", "seychelles": "#e34a33", "fiji": "#31a354",
          "canary": "#756bb1", "lakshadweep": "#fd8d3c"}
-SETBACK = {"canary": [100, 20], "seychelles": [25], "lakshadweep": [20], "maldives": [], "fiji": []}
+SETBACK = {"canary": [100, 20], "seychelles": [25], "lakshadweep": [20], "maldives": [20], "fiji": [30]}
 THR = 1.0  # m above EGM2008
 
 # ---------- GeoPackage reader (sqlite + WKB) ----------
@@ -126,17 +135,24 @@ def summarise(isl, s, variant):
 if __name__ == "__main__":
     rows, curves, lows = [], [], {}
     for isl in ISLANDS:
-        f = os.path.join(D, f"buildings/{isl}_building_points.csv.gz")
-        if not os.path.exists(f):
-            print(f"{isl}: {f} missing - run download_buildings_overture.py and export_building_points.py first"); continue
-        b = pd.read_csv(f)
-        lon, lat = b.lon.values, b.lat.values
-        polys = polygons(os.path.join(D, f"boundaries_v2/{isl}_islands_v2.gpkg"))
-        dist, land = coast_and_land(polys, lon, lat, wrap=(isl == "fiji"))
-        b["dist_coast_m"] = np.where(land, dist, -dist).round(1)   # negative = seaward of the shoreline
-        b["on_land"] = land
-        z, src, cv = elevation(isl, lon, lat)
-        b["elev_m"] = np.round(z, 2); b["elev_src"] = src; b["copernicus_m"] = np.round(cv, 2)
+        saved = os.path.join(D, f"buildings/{isl}_buildings_setback.csv.gz")
+        if FROM_SAVED:
+            if not os.path.exists(saved):
+                print(f"{isl}: {saved} missing - run without --from-saved first"); continue
+            b = pd.read_csv(saved)
+            land = b.on_land.values.astype(bool); dist = b.dist_coast_m.abs().values
+        else:
+            f = os.path.join(D, f"buildings/{isl}_building_points.csv.gz")
+            if not os.path.exists(f):
+                print(f"{isl}: {f} missing - run download_buildings_overture.py and export_building_points.py first"); continue
+            b = pd.read_csv(f)
+            lon, lat = b.lon.values, b.lat.values
+            polys = polygons(os.path.join(D, f"boundaries_v2/{isl}_islands_v2.gpkg"))
+            dist, land = coast_and_land(polys, lon, lat, wrap=(isl == "fiji"))
+            b["dist_coast_m"] = np.where(land, dist, -dist).round(1)   # negative = seaward of the shoreline
+            b["on_land"] = land
+            z, src, cv = elevation(isl, lon, lat)
+            b["elev_m"] = np.round(z, 2); b["elev_src"] = src; b["copernicus_m"] = np.round(cv, 2)
         near = land | (dist <= 50)
         s = b[near & np.isfinite(b.elev_m)]
         for variant, sub in (("all", s), ("excl_negative", s[s.elev_m >= 0])):
@@ -152,7 +168,8 @@ if __name__ == "__main__":
                                        pct_all_buildings_within=100*(s.dist_coast_m <= d).mean()))
             print(f"{isl:12s} {variant:14s} low {r['low_pct']:5.2f}%  outside every setback "
                   f"{r['low_outside_every_setback_pct']:5.1f}%  90% cover at {r['setback_covering_90pct_low_m']:.0f} m", flush=True)
-        b.to_csv(os.path.join(D, f"buildings/{isl}_buildings_setback.csv.gz"), index=False, compression="gzip")
+        if not FROM_SAVED:
+            b.to_csv(saved, index=False, compression="gzip")
     if not rows: sys.exit(0)
     cols = ["island", "variant", "buildings_total", "excluded_offshore_gt50m", "excluded_no_elevation"]
     out = pd.DataFrame(rows); out = out[cols + [c for c in out if c not in cols]].round(3)
@@ -171,10 +188,17 @@ if __name__ == "__main__":
         for sb in SETBACK[isl]:
             v = 100*(d <= sb).mean()
             ax.plot(sb, v, "o", color=COLOR[isl], ms=8, mec="white", mew=1.5, zorder=5)
-            off = {("canary", 100): (-118, 4), ("canary", 20): (-108, 4),
-                   ("seychelles", 25): (8, -10), ("lakshadweep", 20): (-118, 2)}.get((isl, sb), (6, -12))
-            ax.annotate(f"{LABEL[isl]} {sb} m: {v:.0f}%", (sb, v), xytext=off,
-                        textcoords="offset points", fontsize=8, color=COLOR[isl], fontweight="bold")
+            # Canary labels sit next to their points; the four tropical points are close together near
+            # the bottom, so their labels are placed in the empty upper left and joined by a thin line.
+            spot = {("lakshadweep", 20): 40, ("seychelles", 25): 33, ("maldives", 20): 26, ("fiji", 30): 19}
+            if (isl, sb) in spot:
+                ax.annotate(f"{LABEL[isl]} {sb} m: {v:.0f}%", (sb, v), xytext=(1.3, spot[(isl, sb)]),
+                            textcoords="data", fontsize=8, color=COLOR[isl], fontweight="bold",
+                            arrowprops=dict(arrowstyle="-", color=COLOR[isl], lw=0.7, shrinkA=0, shrinkB=4))
+            else:
+                off = {("canary", 100): (-118, 4), ("canary", 20): (-108, 4)}.get((isl, sb), (6, -12))
+                ax.annotate(f"{LABEL[isl]} {sb} m: {v:.0f}%", (sb, v), xytext=off,
+                            textcoords="offset points", fontsize=8, color=COLOR[isl], fontweight="bold")
     ax.set_xscale("log"); ax.set_xlim(1, 3000); ax.set_ylim(0, 100)
     ax.set_xticks([1, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]); ax.set_xticklabels(["1", "5", "10", "20", "50", "100", "200", "500", "1,000", "2,000"])
     ax.minorticks_off()
@@ -182,9 +206,10 @@ if __name__ == "__main__":
     ax.set_ylabel("% of buildings at or below 1 m within this distance")
     ax.set_title("How much of the low-lying building stock each statutory setback covers", loc="left", fontsize=11)
     ax.grid(alpha=0.3); ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, fontsize=8.5, loc="lower right", title="No national setback: Maldives, Fiji", title_fontsize=8)
+    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
     plt.figtext(0.5, 0.01, "Buildings: Overture Maps 2026-08-19.0. Elevation: DeltaDTM v1.1 (bare earth), heights above EGM2008. "
-                "Shoreline: boundaries_v2 polygon edge.", ha="center", fontsize=7, color="gray")
-    plt.tight_layout(rect=(0, 0.03, 1, 1))
+                "Shoreline: boundaries_v2 polygon edge.\nSetbacks: Canary 100 m and 20 m, Seychelles 25 m, Lakshadweep 20 m, Maldives 20 m (land use plan guideline), "
+                "Fiji 30 m (regional plan building line).", ha="center", fontsize=7, color="gray")
+    plt.tight_layout(rect=(0, 0.05, 1, 1))
     plt.savefig(os.path.join(PLOTS, "fig9_setback_calibration.png"), dpi=200); plt.close()
     print("wrote data/setback_calibration_summary.csv, data/setback_coverage_curve.csv, outputs/plots/fig9_setback_calibration.png")

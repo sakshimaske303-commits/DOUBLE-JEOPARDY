@@ -1,4 +1,4 @@
-# DOUBLE JEOPARDY: Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions
+# DOUBLE JEOPARDY: Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions
 
 [![EarthArXiv](https://img.shields.io/badge/EarthArXiv-Preprint-B7410E.svg)](https://eartharxiv.org/repository/view/14826/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21739960.svg)](https://doi.org/10.5281/zenodo.21739960)
 
@@ -12,7 +12,7 @@
 
 | Document | What's Inside |
 |---|---|
-| [`DJ_Executive_Summary.pdf`](./paper/DJ_Executive_Summary.pdf) / [`.md`](./paper/DJ_Executive_Summary.md) | One page snapshot: project overview, question, method, headline findings, limitations, and links (fastest overview; start here) |
+| [`DJ_Executive_Summary.pdf`](./paper/DJ_Executive_Summary.pdf) / [`.md`](./paper/DJ_Executive_Summary.md) | Four-page snapshot: project overview, question, method, headline findings, limitations, and links (fastest overview; start here) |
 | [`DJ_Research_Paper.md`](./paper/DJ_Research_Paper.md) | Research paper: literature review, methods, results, limitations |
 | [`DJ_Development_Log.md`](./paper/DJ_Development_Log.md) | Full technical development log: every bug, debugging session, and methodology iteration |
 | [`DJ_Policy_Brief.pdf`](./paper/DJ_Policy_Brief.pdf) / [`.md`](./paper/DJ_Policy_Brief.md) | Two-page policy brief: why distance-based setbacks do not fit atolls, and what to use instead |
@@ -61,14 +61,14 @@ Interactive geospatial maps are hosted separately via GitHub Pages. Sample links
 - Tracks **mangrove extent** at 3 time points (1996, 2010, 2020) and **reef heat stress** as mean Degree Heating Weeks over all mapped reef cells, 1996–2020, tested as 2 separate hypotheses instead of one combined assumption
 - Combines exposure and the change in reef heat stress into a **compound score**, and sweeps the weighting from 0 to 100% to show where the ranking changes
 - Describes whether **protected-area coverage of the 10 km coastal zone** follows that risk (4 island groups; descriptive, not a test)
-- Checks whether each government's **statutory coastal setback** is drawn where the buildings on low land stand (design fit; compliance is not measured), using about 1.35 million building footprints (Overture Maps) and the setback written in national law
-- Codes each government's **coastal rules** by hand (policy density and setback intensity) and **23 rule changes since 1988**, and sets these policy outputs next to that design fit
+- Checks whether each government's **statutory coastal setback** is drawn where the buildings on low land stand (design fit; compliance is not measured), using about 1.35 million building footprints (Overture Maps), with checks for the position of the legal line, nearest wall, height threshold, missing heights and a base rate
+- Codes each government's **coastal rules** by hand (policy density and setback intensity) and **27 rule changes since 1988**, and sets these policy outputs next to that design fit
 - Adds **built-up change on land** from Sentinel-2 NDBI (2016–2024) as supporting context
 - Presents everything in an interactive Streamlit dashboard that reads its numbers directly from the analysis CSVs, with Python (folium) maps and Plotly plots
 
 ## Key Findings
 
-All numbers below are written by `python scripts/run_all.py` to the CSVs in `data/`; the dashboard and figures read the same files.
+Almost all numbers below are written by `python scripts/run_all.py` to the CSVs in `data/`; the dashboard and figures read the same files. The mangrove areas are the exception: the script prints them and they are entered by hand in the dashboard.
 
 **1. The elevation model changes the answer more than anything else.** On a surface model, roofs and tree canopy are read as ground. On the bare-earth model, the share of people at or below 1 m is:
 
@@ -88,29 +88,29 @@ Counting named places instead of people gives a different picture: Maldives 28.8
 
 **4. Which island is "most vulnerable" depends on the weighting.** At equal weights the compound score is Seychelles 0.58, Maldives 0.56, Lakshadweep 0.32, Fiji 0.28, Canary Islands 0.00. Exposure points to the Maldives and reef heat stress to Seychelles, so the top island switches to the Maldives once exposure carries 52% or more of the weight. The score is a descriptive ranking within this sample, not an absolute measure.
 
-**5. Protection does not track risk in this sample.** Coastal-zone protection ranges from 1.3% (Maldives) to 71.4% (Seychelles) and is unrelated to the compound score (r = −0.10, 95% interval −0.97 to 0.95, n = 4; Lakshadweep has no WDPA record). Removing Seychelles alone moves r to −0.95, so this is a description of four island groups, not a finding that generalises.
+**5. Protection does not track risk in this sample.** Coastal-zone protection ranges from 1.3% (Maldives) to 71.4% (Seychelles) and does not line up with the compound score: the two islands at the top of the score sit at opposite ends of protection (Lakshadweep has no WDPA record). With four island groups this is a description, not a test.
 
-**6. On atolls, coastal setbacks are written in the wrong unit.** For every building footprint, bare-earth elevation and distance to the shoreline were compared with the setback in national law:
+**6. On atolls, coastal setbacks are written in a unit that covers little of the low ground.** For every building footprint, bare-earth elevation and distance to the shoreline were compared with each setback. All five jurisdictions have one; the Maldivian (20 m) and Fijian (30 m) setbacks were first coded "not found" and were corrected in December 2026:
 
 | Island group | Buildings at or below 1 m | Statutory setback | Low buildings within the setback | Within 20 m, same width everywhere | Distance covering 90% of them |
 |---|---:|---|---:|---:|---:|
-| Maldives | 13.4% (15,392) | none for inhabited islands | no setback | 5.2% | 225 m |
+| Maldives | 13.4% (15,392) | 20 m (land use plans) | 5.2% | 5.2% | 225 m |
 | Lakshadweep | 4.7% (444) | 20 m | 6.8% | 6.8% | 345 m |
 | Seychelles | 4.6% (2,440) | 25 m | 8.0% | 5.6% | 427 m |
-| Fiji | 0.5% (1,397) | none | no setback | 6.9% | 463 m |
+| Fiji | 0.5% (1,397) | 30 m (regional plans) | 14.0% | 6.9% | 463 m |
 | Canary Islands | 0.02% (192) | 100 m (20 m urban) | 84.9% | 51.6% | 122 m |
 
-The 20 m and 25 m rules cover fewer than one in ten low buildings, which stand a median 80–136 m inland, and the same 20 m width would cover about the same share in the Maldives and Fiji, which have no rule. Spain's 100 m Ley de Costas line covers 85% of the Canaries' 192 low buildings, a narrow beachfront and port strip (52% under the 20 m urban rule). Measured on low land rather than buildings, a 20–25 m setback covers 19–26% of the ground at or below 1 m on the atolls and Seychelles, and a 100 m line 63–70% (`scripts/analysis/setback_lowland_coverage.py`). On atolls most of the land is low, so distance from the shore says little about which buildings are at risk (Section 4.8 of the paper).
+On the four tropical island groups the 20–30 m rules cover 5.2–14.0% of the low buildings, which stand a median 80–136 m inland; at the same 20 m width all four cover 5–7%. Low buildings are three to ten times likelier than other buildings to stand within 20 m (`data/setback_base_rate.csv`), so the strip is low ground, but few buildings of any kind stand that close. The shares depend on the legal line: moving it 10 m inland roughly doubles them on the atolls, and under every check most low buildings stay landward of the line (`data/setback_sensitivity.csv`). Spain's 100 m Ley de Costas line covers 85% of the Canaries' 192 low buildings, a narrow beachfront and port strip (52% under the 20 m urban rule). Measured on low land rather than buildings, a 20–25 m setback covers 19–26% of the ground at or below 1 m on the atolls and Seychelles, and a 100 m line 63–70% (`scripts/analysis/setback_lowland_coverage.py`). On atolls low ground runs well inland (median about 58 m from the shore), so a line near the shore covers only part of it (Section 4.8 of the paper). Seychelles (2024, stilts at least 1 m high) and the Maldives (0.6 m ground level) already have height rules; the study records them but does not test them.
 
-**7. Instrument counts and setback coverage do not line up.** Each government's coastal rules were coded from the legal texts (`data/policy_coding/`, with sources and a codebook): six instrument types for policy density and the setback width for intensity.
+**7. Instrument counts and setback coverage do not line up.** Each government's coastal rules were coded by hand from legal texts, official summaries and secondary sources (`data/policy_coding/`, with sources, verification levels and a codebook; 10 of 40 values rest on a primary legal text): six instrument types for policy density and the setback width for intensity.
 
 | | Canary Islands | Lakshadweep | Seychelles | Fiji | Maldives |
 |---|---:|---:|---:|---:|---:|
-| Coastal instrument types in force (of 6) | 6 | 5 | 3 | 3 | 2 |
-| Statutory setback | 100 m (20 m urban) | 20 m | 25 m | none | none |
+| Coastal instrument types in force (of 6) | 6 | 5 | 3 | 4 | 4 |
+| Statutory setback | 100 m (20 m urban) | 20 m | 25 m | 30 m | 20 m |
 | Low buildings within 20 m of the shore, same width | 51.6% | 6.8% | 5.6% | 6.9% | 5.2% |
 
-Lakshadweep has five of the six instrument types and the Maldives two, yet a distance rule fits the low buildings of both equally poorly. These are descriptive comparisons; compliance and enforcement are not observed. Of 23 dated rule changes since 1988, 15 added protection; Spain relaxed its coastal law in 2013 and moved coastal management functions to the Canary Islands government in 2023, and the Maldives widened exemptions from environmental review in 2024–2025.
+Lakshadweep has five of the six instrument types and the Maldives four; both have a 20 m rule, and it covers about the same share of low buildings in each. These are descriptive comparisons; compliance and enforcement are not observed. Of 27 dated rule changes since 1988, 18 added protection (one, Spain's Real Decreto 668/2022, was annulled by the Supreme Court in 2024); Spain relaxed its coastal law in 2013 and moved coastal management functions to the Canary Islands government in 2023, and the Maldives widened exemptions from environmental review in 2024–2025.
 
 **What changed from version 1.** Version 1 reported 78.3% of Seychelles settlements at risk, significant coral trends in the Maldives and Seychelles, a ranking that "held at every weighting", and a governance correlation of r = 0.965 (p = 0.035). Each of these came from a measurement choice that did not hold up: NoData elevation values counted as sea level, OSM points that are mostly island names, a surface elevation model, one 5 km DHW cell per island, a trend test that ignored serial correlation, and protected areas counted twice over a land-area denominator. The [Development Log](./paper/DJ_Development_Log.md) records each correction.
 

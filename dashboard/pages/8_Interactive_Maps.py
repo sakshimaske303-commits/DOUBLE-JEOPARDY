@@ -66,18 +66,18 @@ st.markdown("---")
 ECO_DATA = {
     "Maldives": {
         "folder": "maldives_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers are present. The Maldives has a lot of coral reef, a small mangrove area (about 1 km²) and 93 WDPA records.",
-        "layers": ["mangroves", "coral", "wdpa", "boundary"],
+        "observation": "Mangroves, coral reef and the island boundary are shown. The Maldives has a lot of coral reef, a small mangrove area (about 1 km²) and 93 WDPA records, which are counted in the analysis but not drawn here.",
+        "layers": ["mangroves", "coral", "boundary"],
     },
     "Fiji": {
         "folder": "fiji_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers are present. Fiji has by far the largest mangrove extent (488 km²) and 126 WDPA records, 102 of them Locally Managed Marine Areas.",
-        "layers": ["mangroves", "coral", "wdpa", "boundary"],
+        "observation": "Mangroves, coral reef and the island boundary are shown. Fiji has by far the largest mangrove extent (488 km²) and 126 WDPA records, 102 of them Locally Managed Marine Areas, which are counted in the analysis but not drawn here.",
+        "layers": ["mangroves", "coral", "boundary"],
     },
     "Seychelles": {
         "folder": "seychelles_ecosystem_buffer_webmap",
-        "observation": "All four ecosystem layers are present. Seychelles has the largest rise in reef heat stress of the five groups and the most protected coastal zone. At equal weights it is just ahead of the Maldives on the compound score.",
-        "layers": ["mangroves", "coral", "wdpa", "boundary"],
+        "observation": "Mangroves, coral reef and the island boundary are shown. Seychelles has the largest rise in reef heat stress of the five groups and the most protected coastal zone. At equal weights it is just ahead of the Maldives on the compound score.",
+        "layers": ["mangroves", "coral", "boundary"],
     },
     "Lakshadweep": {
         "folder": "lakshadweep_ecosystem_buffer_webmap",
@@ -86,8 +86,8 @@ ECO_DATA = {
     },
     "Canary Islands": {
         "folder": "canary_ecosystem_buffer_webmap",
-        "observation": "Only protected areas are mapped here. There are no mangroves or coral reefs, which fits the Canary Islands' subtropical, volcanic Atlantic setting.",
-        "layers": ["wdpa", "boundary"],
+        "observation": "Only the island boundary is shown. There are no mangroves or coral reefs, which fits the Canary Islands' subtropical, volcanic Atlantic setting. Protected areas are counted in the analysis but not drawn here.",
+        "layers": ["boundary"],
     },
 }
 
@@ -99,6 +99,7 @@ LEGEND_ITEMS = {
 }
 
 st.markdown("### Ecosystem Buffer Overview Maps")
+st.caption("Protected-area outlines (WDPA) are not drawn on these maps, because the WDPA terms of use do not allow the data to be shared publicly. The coverage figures elsewhere in the dashboard still use them.")
 
 selected_island_eco = st.selectbox("Select Island", list(ECO_DATA.keys()), key="eco_select")
 info2 = ECO_DATA[selected_island_eco]

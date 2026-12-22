@@ -31,7 +31,7 @@ ROOT_DIR = os.path.dirname(BASE_DIR)                      # repo root
 st.markdown("<h1 style='text-align: center;'>DOUBLE JEOPARDY</h1>", unsafe_allow_html=True)
 st.markdown(
     "<h3 style='text-align: center; color: #67E8F9; font-weight: 400; margin-top: -10px;'>"
-    "Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions</h3>",
+    "Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions</h3>",
     unsafe_allow_html=True,
 )
 
@@ -119,8 +119,8 @@ st.markdown(
             Counting named places instead of people puts Seychelles level with the Maldives. And once
             reef heat stress is added, the top island depends on the weighting: Seychelles at equal weights,
             the Maldives once exposure carries {R['cvs_crossover']:.0%} or more of the weight. One number would hide all of this.
-            Policy is the same. The coastal setbacks in national law cover fewer than one in ten low-lying
-            buildings on the tropical islands, because on atolls most of the land is low, not only the shore.
+            Policy is the same. On the tropical islands the coastal setbacks cover a small share of the
+            low-lying buildings, because on atolls low ground runs well inland, not only along the shore.
             Counting a government's coastal rules tells you little about that fit.
         </p>
     </div>
@@ -208,8 +208,8 @@ with h3:
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Protection Does Not Track Risk</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
             The protected share of the 10 km coastal zone ranges from {pct(R['protected']['maldives'])} (Maldives) to
-            {pct(R['protected']['seychelles'])} (Seychelles), and it is unrelated to the compound score
-            (r = {R['gov']['r']:.2f}, n = {R['gov']['n']}; Lakshadweep has no WDPA record). Descriptive only.
+            {pct(R['protected']['seychelles'])} (Seychelles), and it does not line up with the compound score: the two
+            islands at the top of the score sit at opposite ends of protection (Lakshadweep has no WDPA record). Descriptive only.
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -222,12 +222,14 @@ if _SB is not None:
     <div style="background: {PALETTE['card_bg']}; border-radius: 14px; margin-top: 18px;
                 padding: 20px; border: 2px solid {PALETTE['navy']};">
         <p style="color: {PALETTE['navy']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension: coastal setbacks</p>
-        <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">The Building Rules Are Drawn in the Wrong Place</p>
+        <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Most Low Buildings Stand Behind the Setback Line</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
-            I checked about 1.35 million building footprints. {_o('Seychelles'):.0f}% of the buildings at or below 1 m in
-            Seychelles stand landward of its 25 m setback, and {_o('Lakshadweep'):.0f}% in Lakshadweep stand landward of its 20 m zone.
-            The Maldives and Fiji have no setback for inhabited land. Only the Canary Islands' 100 m Ley de Costas line
-            covers most of their low buildings ({100 - _o('Canary Islands'):.0f}%). See Governance &amp; Encroachment → Coastal Setbacks.
+            I checked about 1.35 million building footprints against the setback of each island group. Of the buildings
+            at or below 1 m, {_o('Maldives'):.0f}% in the Maldives and {_o('Lakshadweep'):.0f}% in Lakshadweep stand landward of their 20 m lines,
+            {_o('Seychelles'):.0f}% in Seychelles landward of its 25 m line, and {_o('Fiji'):.0f}% in Fiji landward of its 30 m line.
+            These shares change by several points with where the legal line is drawn, but most low buildings stay behind it.
+            Only the Canary Islands' 100 m Ley de Costas line covers most of their low buildings ({100 - _o('Canary Islands'):.0f}%).
+            See Governance &amp; Encroachment → Coastal Setbacks.
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -241,11 +243,11 @@ if _POL is not None:
         <p style="color: {PALETTE['green']}; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Policy extension: comparing the five governments' coastal rules</p>
         <p style="color: {PALETTE['navy']}; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Instrument Counts Do Not Track Design Fit</p>
         <p style="color: {PALETTE['text_dark']}; font-size: 0.85rem; margin: 0;">
-            I coded each government's coastal rules from the legal texts: six instrument types for policy density,
-            the setback width for intensity, and 23 dated rule changes since 1988. Lakshadweep has
-            {int(_p.loc['lakshadweep', 'density'])} of the 6 instrument types and its 20 m zone covers
+            I coded each government's coastal rules from legal texts, official summaries and secondary sources: six
+            instrument types for policy density, the setback width for intensity, and 27 dated rule changes since 1988.
+            Lakshadweep has {int(_p.loc['lakshadweep', 'density'])} of the 6 instrument types and its 20 m zone covers
             {_p.loc['lakshadweep', 'low_within_statutory_setback_pct']:.1f}% of its low buildings. The Maldives has
-            {int(_p.loc['maldives', 'density'])} and no setback, and the same width would cover {_p.loc['maldives', 'low_within_20m_pct']:.1f}% there. Spain relaxed its coastal law in 2013, and the Maldives
+            {int(_p.loc['maldives', 'density'])} and the same 20 m width, which covers {_p.loc['maldives', 'low_within_statutory_setback_pct']:.1f}% there. Spain relaxed its coastal law in 2013, and the Maldives
             widened exemptions from environmental review in 2024–2025. See the Comparative Policy page.
         </p>
     </div>

@@ -2,9 +2,11 @@
 low-lying buildings stand relative to each setback, plus a timeline of rule changes.
 
 The share of low buildings within a setback is a measure of design fit (does a rule written as a
-distance from the shore cover the places where land is low?), not a policy outcome. It is reported
-only where a statutory setback exists, and next to the share within the same 20 m and 100 m widths
-on every island, so that island geometry and the presence of a rule can be told apart.
+distance from the shore cover the places where land is low?), not a policy outcome. All five
+jurisdictions have a distance setback (Maldives 20 m and Fiji 30 m were added in December 2026, after
+first being coded "not found"). The share is reported at each statutory width and at the same 20 m and
+100 m widths on every island, so that island geometry and the width of the rule can be told apart.
+Items starting with H (height rules) are read but kept out of the density count.
 
 Run from the repository root:
     python scripts/analysis/coastal_policy_coding.py
@@ -39,7 +41,8 @@ out["density_max"] = dens.shape[1]
 out["setback_inhabited_m"] = inten["I1_setback_inhabited_m"]
 out["setback_general_m"] = inten["I2_setback_general_m"]
 out["intensity"] = ((inten["I1_setback_inhabited_m"] + inten["I2_setback_general_m"]) / 2 / 100).round(3)
-out["items_not_primary"] = code[code["verification"] != "primary"].groupby("jurisdiction").size()
+scored = code[code["item"].str[0].isin(["D", "I"])]
+out["items_not_primary"] = scored[scored["verification"] != "primary"].groupby("jurisdiction").size()
 out["items_not_primary"] = out["items_not_primary"].fillna(0).astype(int)
 
 sb = pd.read_csv(os.path.join(D, "setback_calibration_summary.csv"))
@@ -56,7 +59,7 @@ out["setback_for_75pct_low_m"] = sb["setback_covering_75pct_low_m"]
 tl = pd.read_csv(os.path.join(D, "policy_coding", "coastal_policy_timeline.csv"))
 tl["year"] = tl["date"].astype(str).str[:4].astype(int)
 counts = tl.pivot_table(index="jurisdiction", columns="direction", values="instrument", aggfunc="count").reindex(ORDER).fillna(0).astype(int)
-for c in ["expansion", "dismantling", "reallocation"]:
+for c in ["expansion", "dismantling", "reallocation", "annulment"]:
     out[f"changes_{c}"] = counts[c] if c in counts else 0
 
 vdem_path = os.path.join(D, "regime", "vdem_electoral_democracy.csv")
@@ -86,27 +89,27 @@ panels = [("density", "Policy density\n(instrument types in force, of 6)", 6, "{
           ("intensity", "Setback intensity\n(mean width / 100 m)", 1, "{:.2f}"),
           ("low_within_20m_pct", "Low-lying buildings within 20 m\nof the shore, same width everywhere (%)", 100, "{:.1f}")]
 RULE = {"canary": "rule: 100 m / 20 m", "lakshadweep": "rule: 20 m", "seychelles": "rule: 25 m",
-        "fiji": "no rule", "maldives": "no rule"}
+        "fiji": "rule: 30 m", "maldives": "rule: 20 m"}
 fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), sharey=True)
 y = np.arange(len(ORDER))[::-1]
 for ax, (col, title, xmax, fmt) in zip(axes, panels):
     vals = out.loc[ORDER, col].values
     ax.barh(y, vals, color=[COLOR[j] for j in ORDER], height=0.62)
     for yi, v, j in zip(y, vals, ORDER):
-        lab = fmt.format(v) + (f"  ({RULE[j]})" if col == "low_within_20m_pct" else "")
+        lab = fmt.format(v) + (f"  (its {RULE[j]})" if col == "low_within_20m_pct" else "")
         ax.text(v + xmax * 0.02, yi, lab, va="center", fontsize=8.5)
     ax.set_xlim(0, xmax * 1.18); ax.set_title(title, fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
 axes[0].set_yticks(y); axes[0].set_yticklabels([LABEL[j] for j in ORDER])
 plt.figtext(0.5, 0.01, "Coding: data/policy_coding (rules in force, October 2026). Right panel: share of buildings at or below 1 m "
-            "within 20 m of the island outline, the same width on every island.\nLow buildings (n): Canary 192, "
+            "within 20 m of the island outline, the same width on every island. Maldives and Fiji setbacks corrected December 2026.\nLow buildings (n): Canary 192, "
             "Lakshadweep 444, Seychelles 2,440, Fiji 1,397, Maldives 15,392.", ha="center", fontsize=6.5, color="gray")
 plt.tight_layout(rect=(0, 0.08, 1, 1))
 plt.savefig(os.path.join(PLOTS, "fig11_policy_density_intensity.png"), dpi=200); plt.close()
 
 # ---------- Figure 12: timeline ----------
 MARK = {"expansion": ("^", "#2b8cbe"), "dismantling": ("v", "#d7301f"), "reallocation": ("D", "#6a51a3"),
-        "reform": ("o", "#969696"), "implementation": ("o", "#d9d9d9")}
+        "reform": ("o", "#969696"), "implementation": ("o", "#d9d9d9"), "annulment": ("X", "#000000")}
 fig, ax = plt.subplots(figsize=(11, 4.4))
 rows = {j: i for i, j in enumerate(ORDER[::-1])}
 for _, r in tl.iterrows():
@@ -114,18 +117,14 @@ for _, r in tl.iterrows():
     ax.scatter(r["year"], rows[r["jurisdiction"]], marker=m, s=90, color=c, edgecolor="white", zorder=3)
 for j, i in rows.items():
     ax.axhline(i, color="#eeeeee", lw=1, zorder=1)
-    if vdem is not None:
-        s = vdem[vdem["jurisdiction"] == j]
-        ax.plot(s["year"], i - 0.35 + 0.7 * s["electoral_democracy_vdem"], color="#bdbdbd", lw=1.2, zorder=2)
 ax.set_yticks(list(rows.values())); ax.set_yticklabels([LABEL[j] for j in rows])
 ax.set_xlim(1986, 2027); ax.set_ylim(-0.6, len(ORDER) - 0.4)
-for k in ["expansion", "dismantling", "reallocation", "reform", "implementation"]:
+for k in ["expansion", "dismantling", "reallocation", "reform", "implementation", "annulment"]:
     m, c = MARK[k]; ax.scatter([], [], marker=m, color=c, s=70, label=k)
-if vdem is not None:
-    ax.plot([], [], color="#bdbdbd", lw=1.2, label="V-Dem electoral democracy (bottom of row = 0, top = 1)")
 ax.legend(loc="upper left", fontsize=8, frameon=False, ncol=6, bbox_to_anchor=(0, 1.12))
 ax.spines[["top", "right", "left"]].set_visible(False)
-plt.figtext(0.5, 0.01, "Source: data/policy_coding/coastal_policy_timeline.csv. Direction coded as in the codebook.",
+plt.figtext(0.5, 0.01, "Source: data/policy_coding/coastal_policy_timeline.csv. Direction coded as in the codebook. "
+            "Spain's Real Decreto 668/2022 (expansion, 2022) was annulled by the Supreme Court in 2024 (black cross).",
             ha="center", fontsize=7, color="gray")
 plt.tight_layout(rect=(0, 0.04, 1, 1))
 plt.savefig(os.path.join(PLOTS, "fig12_coastal_policy_timeline.png"), dpi=200); plt.close()

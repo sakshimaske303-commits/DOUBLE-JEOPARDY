@@ -20,6 +20,7 @@ This project's own code and text are released under the terms in `LICENSE`. **Th
 ## Notes on redistribution
 
 - WDPA extracts (`data/ecosystem_buffers/*_wdpa.gpkg`, `data/protected_areas_wdpa/`) are not included in this repository. `scripts/processing/filter_wdpa_islands.py` rebuilds them from your own WDPA download.
+- Since December 2026 the published ecosystem web maps (`dashboard/static/*_ecosystem_buffer_webmap/`) are built without WDPA outlines (`INCLUDE_WDPA = False` in `scripts/figures/build_ecosystem_buffer_map.py`). Earlier versions of those maps embedded the outlines; they remain in the repository's history.
 - The UNEP-WCMC coral and mangrove extracts in `data/ecosystem_buffers/` are used for research only; check their licence before reusing them.
 - OSM-derived files (settlements, `boundaries_v2`) and the Overture building points stay under ODbL.
 

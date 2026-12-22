@@ -144,7 +144,7 @@ def build_weighting_sensitivity():
 # ============================================================
 # 4. COASTAL SETBACK COVERAGE CURVE
 # ============================================================
-SETBACKS = {"Canary Islands": [100, 20], "Seychelles": [25], "Lakshadweep": [20]}
+SETBACKS = {"Canary Islands": [100, 20], "Seychelles": [25], "Lakshadweep": [20], "Maldives": [20], "Fiji": [30]}
 
 
 def build_setback_coverage():
@@ -162,7 +162,7 @@ def build_setback_coverage():
             continue
         n = int(summ.loc[island, "low_buildings"])
         rule = summ.loc[island, "statutory_setback_m"]
-        rule = "no national setback" if rule == "none" else f"setback {rule} m"
+        rule = f"setback {rule} m"
         fig.add_trace(go.Scatter(
             x=d["distance_m"], y=d["pct_low_buildings_within"], mode="lines",
             name=f"{island} ({n:,} low buildings; {rule})", line=dict(color=ISLAND_COLOR[island], width=2.4),

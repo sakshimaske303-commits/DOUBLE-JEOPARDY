@@ -1,4 +1,4 @@
-# DOUBLE JEOPARDY: Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions
+# DOUBLE JEOPARDY: Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions
 
 Development log
 
@@ -23,6 +23,7 @@ Development log
 17. [Entry 17](#entry-17)
 18. [Entry 18](#entry-18)
 19. [Entry 19](#entry-19)
+20. [Entry 20](#entry-20)
 
 ## Entry 1
 
@@ -742,3 +743,29 @@ Review of the policy side (7 November 2026). Had the whole project checked from 
 - Verify the IIMP rules for Lakshadweep and the Maldivian and Fijian "not found" items in primary texts.
 - Canary Islands: separate port service zones and land urban in 1988 if the cadastre layers can be obtained.
 
+
+## Entry 20
+
+### Status
+Legal correction and sensitivity checks (22 December 2026). An independent review found that two of the five rows in the legal table were wrong. The Maldives and Fiji were coded "no setback", and published sources show otherwise. The manuscript at Ocean & Coastal Management (OCMA-D-26-04043, submitted 1 December) carries the error. No building, land, exposure, coral, mangrove or compound-score number changed; what changed is the legal coding and the comparison built on it.
+
+### What the Review Found
+- **Maldives.** Island Land Use Plans under the Land Act 2002 require a static setback zone at least 20 m wide on inhabited islands (Gussmann and Hinkel 2021, Environmental Science & Policy 115; also the 2024 World Bank background paper by Masselink et al.). It is often not enforced. Regulation 2022/R-92 also protects vegetation in a 20 m coastal belt.
+- **Fiji.** Regional plans set a 30 m building line from the high water mark, which the Director of Town and Country Planning can relax, and the Environment Management Act 2005 defines the coastal zone as 30 m inland. The national legal basis of the building line is still not confirmed.
+- **Seychelles.** The Physical Planning (Building) Regulations 2024 (S.I. 43 of 2024, reg. 43) require new buildings of groups A and B within 100 m of the high water mark on soft coasts to stand on stilts at least 1 m high. That is the kind of height rule the paper recommended as if it were new.
+- **Spain.** Real Decreto 668/2022 was annulled by the Supreme Court on 31 January 2024, and the 100 m easement is measured from the inner limit of the ribera del mar, not the public domain.
+- **Method.** "Not sensitive" to the shoreline was wrong: moving the line 10 m inland doubles coverage on the atolls. "Most of an atoll's land is low" was wrong against my own table (16.0% of Maldivian and 11.3% of Lakshadweep land is at or below 1 m). A base rate for buildings that are not low was missing.
+
+### What I Changed
+- **Coding.** `data/policy_coding/`: Maldives D1 = 1 and D2 = 1, setback 20 m; Fiji D1 = 1, setback 30 m; new H1 height-rule rows (Seychelles, Maldives; others not checked); four new timeline rows (Maldives 2002 and 2022, Seychelles 2024, the 2024 Spanish annulment) and a new direction code, annulment. Density is now Canary 6, Lakshadweep 5, Maldives 4, Fiji 4, Seychelles 3. 27 timeline changes, 18 expansions.
+- **Setback widths.** `setback_calibration.py` now uses Maldives 20 m and Fiji 30 m, and can rebuild its summary from the saved building tables (`--from-saved`). The rerun matched every earlier number; only the two setback columns changed. Fiji's 30 m line covers 14.0% of its low buildings and 10.4% of its low land (rerun of `setback_lowland_coverage.py --islands fiji`), the Maldivian 20 m line 5.2% of low buildings.
+- **New checks.** `setback_sensitivity.py` writes `data/setback_sensitivity.csv` and `data/setback_base_rate.csv`: legal line moved ±10 and ±20 m, nearest wall (equivalent radius), thresholds 0.5–2 m, missing heights counted as low, offshore points dropped, and a 95% interval from resampling 0.1° cells. Low buildings are 2.7 to 10.4 times as likely as other buildings to be within 20 m. In the Maldives 36% of buildings within 20 m of the outline have no usable height, and 1,192 of the 5,574 left out are on northern Hulhumalé. Under every check most low buildings on the tropical islands stand landward of the setback.
+- **Figures.** Figure 9 marks all five setbacks; Figure 10 is now 1.6 km windows with the setback line drawn, a north arrow and a 200 m bar; Figure 11 labels the new rules; Figure 12 shows the annulment and drops the V-Dem line; Figure 1 shows reefs and mangroves more clearly and names the main islands; reef and compound titles say "reef heat stress" and "compound score". `run_all.py` now includes the low-land and sensitivity scripts.
+- **Text.** New title, "Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand?". Paper (version 2.3.0), OCM manuscript, highlights, executive summary, policy brief, declarations, README and CITATION corrected. The regime-type passage and the four-point correlation are gone. The recommendation is now to evaluate and extend the height rules that already exist, not to adopt them as new. The submitted OCM files are kept as `*_as_submitted_2026-12-01`.
+- **Licence.** The ecosystem web maps embedded WDPA outlines. `build_ecosystem_buffer_map.py` now leaves them out (`INCLUDE_WDPA = False`).
+
+### Open Points
+- Decide what to tell the journal (draft letter in `submission_OCM/`).
+- Read the Maldivian Land Use Planning guideline, the Fijian Town Planning Act General Provisions and the Lakshadweep notification S.O. 1242(E) in primary form.
+- The UNEP-WCMC reef and mangrove files and the reef layers in the web maps need permission to redistribute, or should be taken out of the public repository.
+- Check height rules for Lakshadweep, Fiji and the Canary Islands.

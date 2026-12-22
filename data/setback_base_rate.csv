@@ -1,0 +1,9 @@
+island,width_m,pct_low_within,pct_not_low_within,ratio,n_low,n_not_low,pct_near_shore_no_elevation,pct_all_no_elevation
+Maldives,20,5.2,1.96,2.7,15392,99492,36.4,4.6
+Lakshadweep,20,6.76,1.22,5.5,444,8990,6.7,0.3
+Seychelles,20,5.61,1.21,4.6,2440,50094,17.3,1.6
+Seychelles,25,7.95,1.89,4.2,2440,50094,13.7,1.6
+Fiji,20,6.94,0.67,10.4,1397,276073,18.0,2.4
+Fiji,30,13.96,1.7,8.2,1397,276073,15.3,2.4
+Canary Islands,20,51.56,0.23,224.2,192,880095,10.6,0.0
+Canary Islands,100,84.9,2.88,29.5,192,880095,1.7,0.0

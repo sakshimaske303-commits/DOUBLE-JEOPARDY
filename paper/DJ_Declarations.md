@@ -1,10 +1,10 @@
 # DOUBLE JEOPARDY: Declarations
 
-**DOUBLE JEOPARDY: Do Coastal Rules Reach the People at Risk? Comparing Five Island Jurisdictions**
+**DOUBLE JEOPARDY: Are Coastal Setbacks Drawn Where Low-Lying Buildings Stand? Comparing Five Island Jurisdictions**
 
 Sakshi D. Maske · Independent Geospatial Researcher · ORCID [0009-0002-5683-5966](https://orcid.org/0009-0002-5683-5966)
 
-Version 2.2.0 · Archived on Zenodo (all versions), DOI [10.5281/zenodo.21739960](https://doi.org/10.5281/zenodo.21739960)  
+Version 2.3.0 · Archived on Zenodo (all versions), DOI [10.5281/zenodo.21739960](https://doi.org/10.5281/zenodo.21739960)  
 Preprint of the first version: EarthArXiv, DOI [10.31223/X5M50Q](https://doi.org/10.31223/X5M50Q) · Code and data: [github.com/sakshimaske303-commits/DOUBLE-JEOPARDY](https://github.com/sakshimaske303-commits/DOUBLE-JEOPARDY)
 
 ## AI assistance
@@ -16,9 +16,9 @@ The questions, the choice of islands and data, the methods, the decision to with
 - On a bare-earth elevation model, 11.8% of people in the Maldives and 6.4% in Lakshadweep live at or below 1 m, against 8.9% and 0.8% on a surface model.
 - Reef heat stress was higher in 2016–2020 than in 1996–2000 on all four reef islands, but no trend is significant once serial correlation is accounted for; mangrove extent shows no decline.
 - Seychelles and the Maldives are in a near tie on the compound score, and the top island changes at an exposure weight of 52%.
-- Protection of the 10 km coastal zone, from 1.3% to 71.4%, does not follow the compound score (descriptive, n = 4).
-- Statutory coastal setbacks of 20–25 m cover fewer than one in ten low-lying buildings on the tropical island groups, where the median low building stands 80–136 m from the shore; measured on low land instead, a 20–25 m line covers about a fifth to a quarter of the ground at or below 1 m.
-- A 20 m line covers the same 5–7% of low buildings on islands with and without a setback, and counts of coastal instruments say little about this fit. Of 23 rule changes since 1988, three relaxed protection, in Spain (2013) and the Maldives (2024–2025).
+- Protection of the 10 km coastal zone, from 1.3% to 71.4%, does not line up with the compound score (four island groups, description only).
+- All five jurisdictions have a distance setback; on the four tropical island groups the 20–30 m lines cover 5–14% of low-lying buildings, whose median distance from the shore is 80–136 m; measured on low land instead, a 20–25 m line covers about a fifth to a quarter of the ground at or below 1 m.
+- Low buildings are three to ten times likelier than others to stand within 20 m, and moving the legal line 10 m inland roughly doubles coverage on the atolls. Counts of coastal instruments say little about this fit. Of 27 rule changes since 1988, three relaxed protection, in Spain (2013) and the Maldives (2024–2025).
 
 ## Contributions, funding and interests
 
@@ -26,11 +26,11 @@ I am the sole author. I conceived the study, designed the methods, wrote the cod
 
 ## Data and their licences
 
-The study uses public data only: DeltaDTM v1.1 and the Copernicus DEM GLO-30 for elevation, WorldPop 2020 for population, OpenStreetMap for named places and coastlines, Overture Maps building footprints, NOAA Coral Reef Watch Degree Heating Weeks, Global Mangrove Watch v3, UNEP-WCMC reef and mangrove layers, the World Database on Protected Areas (June 2026 release), Sentinel-2, the V-Dem electoral democracy index (v16, via Our World in Data) and the published texts of national coastal and environmental laws. My own code and text are released under CC BY 4.0, but third-party data keep their original licences. WDPA extracts are not included because their terms do not allow public redistribution, and the UNEP-WCMC layers are for non-commercial research use. Full citations, licences and attribution texts are in `DATA_SOURCES_AND_LICENSES.md`.
+The study uses public data only: DeltaDTM v1.1 and the Copernicus DEM GLO-30 for elevation, WorldPop 2020 for population, OpenStreetMap for named places and coastlines, Overture Maps building footprints, NOAA Coral Reef Watch Degree Heating Weeks, Global Mangrove Watch v3, UNEP-WCMC reef and mangrove layers, the World Database on Protected Areas (June 2026 release), Sentinel-2 and the published texts of national coastal and environmental laws. My own code and text are released under CC BY 4.0, but third-party data keep their original licences. WDPA extracts are not included because their terms do not allow public redistribution, and the UNEP-WCMC layers are for non-commercial research use. Full citations, licences and attribution texts are in `DATA_SOURCES_AND_LICENSES.md`.
 
 ## Reproducing the results
 
-Every reported number is written to a CSV in `data/`, and the figures and dashboard read those files. `scripts/run_all.py` re-runs the analysis, figures, maps and dashboard data and ends by reporting a complete or partial run. Large rasters and the building footprints are not committed; they are rebuilt with the included download scripts. The DeltaDTM tiles are exported with the Earth Engine Python API, which needs an Earth Engine project; the rest runs without it. Two scripts recompute key results independently: the coral trend p-values without the pyMannKendall library, and the setback distances on the WGS84 ellipsoid.
+Almost every reported number is written to a CSV in `data/`, and the figures and dashboard read those files; the mangrove areas are printed by their script and entered by hand. The setback sensitivity checks are in `data/setback_sensitivity.csv` and `data/setback_base_rate.csv`. `scripts/run_all.py` re-runs the analysis, figures, maps and dashboard data and ends by reporting a complete or partial run. Large rasters and the building footprints are not committed; they are rebuilt with the included download scripts. The DeltaDTM tiles are exported with the Earth Engine Python API, which needs an Earth Engine project; the rest runs without it. Two scripts recompute key results independently: the coral trend p-values without the pyMannKendall library, and the setback distances on the WGS84 ellipsoid.
 
 ## Limits of the design
 

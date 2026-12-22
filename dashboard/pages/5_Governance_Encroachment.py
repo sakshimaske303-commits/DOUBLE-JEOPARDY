@@ -42,22 +42,18 @@ with tab1:
         marker=dict(size=16, color=PALETTE["cyan"], line=dict(width=2, color=PALETTE["navy"])),
     ))
     fig.update_layout(template="plotly_dark", height=440,
-                      xaxis=dict(title="Compound vulnerability score"),
+                      xaxis=dict(title="Compound score (exposure and reef heat stress)"),
                       yaxis=dict(title="Share of 10 km coastal zone protected (%)"),
                       font=dict(family="Poppins", color="#FFD60A"), plot_bgcolor="rgba(0,0,0,0)",
                       paper_bgcolor="rgba(0,0,0,0)", margin=dict(t=20, b=40, l=20, r=20))
     st.plotly_chart(fig, use_container_width=True)
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Pearson r", f"{G['r']:.2f}", f"n = {G['n']}")
-    c2.metric("95% interval", f"{G['lo']:.2f} to {G['hi']:.2f}")
-    c3.metric("Spearman ρ", f"{G['rho']:.2f}")
 
     st.warning(f"""
     **Protection does not track risk in this sample.** Coverage ranges from {pct(R['protected']['maldives'])} of the
-    coastal zone in the Maldives to {pct(R['protected']['seychelles'])} in Seychelles, and is unrelated to the
-    compound score (r = {G['r']:.2f}). With four island groups this is a description, not a test. Removing
-    Seychelles alone moves r to {G['loo_no_sey']:.2f}.
+    coastal zone in the Maldives to {pct(R['protected']['seychelles'])} in Seychelles, and does not line up with the
+    compound score: the two islands at the top of the score sit at opposite ends of protection. With four island groups
+    I describe this and do not report a correlation, since one island can flip it.
 
     **What changed from the first version.** My first version reported r = 0.965, p = 0.035. I had counted overlapping
     protected areas twice and divided coverage by land area, which gives ratios far above 1 for small islands with
@@ -111,7 +107,7 @@ with tab_sb:
         if CUR is not None:
             col = {"Maldives": "#2c7fb8", "Seychelles": "#e34a33", "Fiji": "#31a354",
                    "Canary Islands": "#756bb1", "Lakshadweep": "#fd8d3c"}
-            marks = {"Canary Islands": [100, 20], "Seychelles": [25], "Lakshadweep": [20]}
+            marks = {"Canary Islands": [100, 20], "Seychelles": [25], "Lakshadweep": [20], "Maldives": [20], "Fiji": [30]}
             fig = go.Figure()
             for isl in order:
                 d = CUR[CUR["island"] == isl].sort_values("distance_m")
@@ -135,17 +131,39 @@ with tab_sb:
 
         mal = SB.loc[("Maldives", "all")]
         st.warning(f"""
-        **On the tropical islands a distance rule cannot follow the low land.** The median low building stands
+        **On the tropical islands a distance rule covers little of the low land.** The median low building stands
         {SB.loc[('Lakshadweep', 'all'), 'low_median_dist_m']:.0f}–{SB.loc[('Seychelles', 'all'), 'low_median_dist_m']:.0f} m
-        from the shore, well behind a 20 m or 25 m line. The same 20 m width covers about the same share with a rule
-        (Lakshadweep {SB.loc[('Lakshadweep', 'all'), 'low_within_20m_pct']:.1f}%) as without one (Maldives
-        {SB.loc[('Maldives', 'all'), 'low_within_20m_pct']:.1f}%, Fiji {SB.loc[('Fiji', 'all'), 'low_within_20m_pct']:.1f}%).
+        from the shore, well behind the 20–30 m lines. At the same 20 m width the four tropical groups are close: Lakshadweep
+        {SB.loc[('Lakshadweep', 'all'), 'low_within_20m_pct']:.1f}%, Maldives {SB.loc[('Maldives', 'all'), 'low_within_20m_pct']:.1f}%,
+        Seychelles {SB.loc[('Seychelles', 'all'), 'low_within_20m_pct']:.1f}% and Fiji {SB.loc[('Fiji', 'all'), 'low_within_20m_pct']:.1f}%.
         The Canary Islands differ in geography. Their {int(SB.loc[('Canary Islands', 'all'), 'low_buildings'])} low buildings are
         a thin beachfront and port strip, and Spain's 100 m rule covers {100 - SB.loc[('Canary Islands', 'all'), 'low_outside_every_setback_pct']:.0f}% of them.
-        Even a 100 m rule would cover only about half of the low buildings in the Maldives, because on an atoll low land
-        is most of the island ({mal['low_pct']:.1f}% of all Maldivian buildings are at or below 1 m). Rules written in
-        heights (minimum floor or ground levels) would fit atolls better than rules written in distance.
+        Even a 100 m rule would cover only about half of the low buildings in the Maldives, because on an atoll low ground
+        runs well inland ({mal['low_pct']:.1f}% of all Maldivian buildings are at or below 1 m). Seychelles (stilts at least
+        1 m high, 2024) and the Maldives (ground level raised 0.6 m) already have rules written in height. I recorded them
+        but did not test them.
         """)
+
+    BASE, SENS = R.get("setback_base"), R.get("setback_sens")
+    if BASE is not None and SENS is not None:
+        st.markdown("##### How much these shares depend on the method")
+        b20 = BASE[BASE["width_m"] == 20].set_index("island")
+        st.markdown("Low buildings are more likely than other buildings to stand within 20 m of the shore, so the setback "
+                    "strip is low ground. Few buildings of any kind stand that close, which is why the shares are small.\n\n"
+                    "| Island group | Low buildings within 20 m | Other buildings within 20 m | Ratio |\n|---|---:|---:|---:|\n" +
+                    "\n".join(f"| {i} | {r['pct_low_within']:.1f}% | {r['pct_not_low_within']:.1f}% | {r['ratio']:.1f} |"
+                               for i, r in b20.iterrows()))
+        piv = SENS.pivot_table(index="setting", columns="island", values="pct_low_within_setback", aggfunc="first")
+        keep = ["as reported", "legal line 10 m seaward of the outline", "legal line 10 m inland of the outline",
+                "distance minus equivalent radius", "low = at or below 0.5 m", "low = at or below 2.0 m",
+                "missing buildings within the setback all low"]
+        piv = piv.reindex([k for k in keep if k in piv.index])
+        cols = [c for c in ["Maldives", "Lakshadweep", "Seychelles", "Fiji", "Canary Islands"] if c in piv.columns]
+        st.dataframe(piv[cols].rename_axis("Check (share of low buildings within each statutory setback, %)"),
+                     use_container_width=True)
+        st.caption("The legal line is not the mapped island outline, so the shares move with it: 10 m inland roughly doubles "
+                   "them on the atolls. Under every check most low buildings on the tropical islands stay landward of the line. "
+                   "Source: data/setback_sensitivity.csv and data/setback_base_rate.csv (scripts/analysis/setback_sensitivity.py).")
 
     LAND = R.get("setback_land")
     if LAND is not None:
@@ -162,8 +180,7 @@ with tab_sb:
         st.markdown("| Island group | Land at or below 1 m | Median distance to shore | Within 20 m | Within 25 m | Within 100 m |\n"
                     "|---|---:|---:|---:|---:|---:|\n" + "\n".join(lrows))
         st.caption("On the atolls and Seychelles a 20–25 m setback covers about a fifth to a quarter of the low land, against "
-                   "5–8% of the low buildings, and the share is about the same with a rule (Lakshadweep) as without one "
-                   "(Maldives). Source: data/setback_lowland_coverage.csv (scripts/analysis/setback_lowland_coverage.py).")
+                   "5–8% of the low buildings. Source: data/setback_lowland_coverage.csv (scripts/analysis/setback_lowland_coverage.py).")
 
     st.markdown("##### Coastal instruments by Hood's NATO tools")
     st.markdown("""
@@ -172,13 +189,14 @@ with tab_sb:
 | Canary Islands | 100 m; 20 m on land already urban in 1988 | Natura 2000 sites and national parks (Authority) | Ley 22/1988 de Costas, art. 23 and Transitional Provision 3 |
 | Seychelles | 25 m from the high water mark; 10 m with permission | Marine Spatial Plan (Authority), financed through a 2016 debt-for-nature swap (Treasure) | S.I. 91 of 2023, reg. 13 |
 | Lakshadweep | 20 m no development zone | none in WDPA | ICRZ Notification 2019 (width from secondary sources) |
-| Maldives | none for inhabited islands; 5 m from the vegetation line on resort islands | protected areas and UNESCO-MAB zones (Authority) | Tourism environment regulation, cl. 2.10 |
-| Fiji | none found | locally managed marine areas (Organisation, co-management) | – |
+| Maldives | at least 20 m around inhabited islands; 5 m from the vegetation line on resort islands | protected areas and UNESCO-MAB zones; 20 m coastal vegetation belt (Authority) | island Land Use Plans (Land Act 2002), as reported by Gussmann and Hinkel (2021); often not enforced |
+| Fiji | 30 m from the high water mark, can be relaxed | locally managed marine areas (Organisation, co-management) | regional plans under town planning law; national basis not confirmed |
 """)
     st.caption("The Maldives and Lakshadweep are the closest pair to a most similar comparison: Indian Ocean coral atolls, "
                "with Mahl (a Dhivehi dialect) spoken on Minicoy, under a sovereign state and a Union Territory under India's "
-               "coastal regulation. They also differ in population, reclamation and tourism. A 20 m width covers about the "
-               "same share of their low buildings with a rule (Lakshadweep) as without one (Maldives).")
+               "coastal regulation. They also differ in population, reclamation and tourism. Both have a 20 m rule, and it covers "
+               "about the same share of their low buildings. The Maldivian and Fijian setbacks were first coded \"not found\" "
+               "and were corrected in December 2026.")
 
     for name, cap in (("fig9_setback_calibration.png", "Figure 9: setback coverage, as in the Research Paper"),
     ("fig10_setback_close_ups.png", "Figure 10: close-ups of the densest low-lying clusters")):
@@ -191,7 +209,8 @@ with tab_pol:
     POL, TL = R.get("policy"), R.get("policy_timeline")
     st.markdown("### Do Instrument Counts Track Design Fit?")
     st.markdown("""
-    I coded each government's coastal rules in force in October 2026 by hand, from the legal texts. **Policy density**
+    I coded each government's coastal rules in force in October 2026 by hand, from legal texts, official summaries and
+    secondary sources (10 of 40 values rest on a primary legal text). **Policy density**
     counts six instrument types (building setback, statutory coastal zones, impact assessment law, national coastal plan,
     coast-specific authority, climate framework law). **Setback intensity** is the setback width, averaged over built-up
     and other land and divided by 100 m. Following Knill, Schulze and Tosun (2012), these are policy outputs. I set them
@@ -228,8 +247,8 @@ with tab_pol:
         lak = POL.set_index("jurisdiction").loc["lakshadweep"]
         st.warning(f"""
         **Instrument counts do not track design fit.** Lakshadweep has {int(lak['density'])} of the 6 instrument types and
-        its 20 m zone covers {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings. The same width would cover a
-        similar share in the Maldives and Fiji, which have no rule. The Canary Islands have the most rules and the highest
+        its 20 m zone covers {lak['low_within_statutory_setback_pct']:.1f}% of its low buildings. The Maldives, with fewer
+        instrument types and the same 20 m width, covers a similar share. The Canary Islands have the most rules and the highest
         coverage, but that is one case, and the coverage comes from geography. Low land there is a narrow beachfront strip.
         Neither measure shows whether people follow the rules.
         """)
@@ -243,14 +262,13 @@ with tab_pol:
         if pick != "All":
             t = t[t["Jurisdiction"] == pick]
         cols = ["Jurisdiction", "date", "instrument", "direction", "change", "verification"]
-        if "electoral_democracy_at_change" in t:
-            cols.insert(5, "electoral_democracy_at_change")
         st.dataframe(t[cols].rename(columns={"date": "Date", "instrument": "Instrument", "direction": "Direction",
                                              "change": "What changed", "verification": "Source level",
                                              "electoral_democracy_at_change": "V-Dem electoral democracy"}),
                      use_container_width=True, hide_index=True)
         st.caption("Direction: expansion adds or tightens a rule; dismantling removes, relaxes or exempts; reallocation moves "
-                   "competence between levels of government. Coding and sources: data/policy_coding/.")
+                   "competence between levels of government; annulment means a court declared an earlier change void. "
+                   "Coding and sources: data/policy_coding/.")
     for name, cap in (("fig11_policy_density_intensity.png", "Figure 11: policy density, intensity and the same 20 m width"),
     ("fig12_coastal_policy_timeline.png", "Figure 12: coastal rule changes since 1988")):
         pth = os.path.join(FIGURES_DIR, name)

@@ -35,6 +35,10 @@ STEPS = [
     # (download_buildings_overture.py + export_building_points.py); skips cleanly if absent.
     "scripts/analysis/setback_calibration.py",
     "scripts/validation/setback_distance_check.py",
+    # Low land (not only buildings) inside each setback; needs the elevation tiles.
+    "scripts/analysis/setback_lowland_coverage.py",
+    # Reference line, nearest wall, height threshold, base rate, missing heights, sampling interval.
+    "scripts/analysis/setback_sensitivity.py",
     # Policy density, intensity and timeline from data/policy_coding/ (adds V-Dem if downloaded).
     "scripts/analysis/coastal_policy_coding.py",
     "scripts/figures/research_paper_figures.py",

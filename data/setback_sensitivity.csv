@@ -1,0 +1,66 @@
+island,width_m,check,setting,pct_low_within_setback,n_low
+Maldives,20,main,as reported,5.2,15392
+Maldives,20,reference line,legal line 20 m seaward of the outline,0.55,15392
+Maldives,20,reference line,legal line 10 m seaward of the outline,1.72,15392
+Maldives,20,reference line,legal line 10 m inland of the outline,11.15,15392
+Maldives,20,reference line,legal line 20 m inland of the outline,17.95,15392
+Maldives,20,nearest wall,distance minus equivalent radius,8.2,15392
+Maldives,20,height threshold,low = at or below 0.5 m,5.54,7005
+Maldives,20,height threshold,low = at or below 1.5 m,3.96,37380
+Maldives,20,height threshold,low = at or below 2.0 m,3.01,74498
+Maldives,20,missing heights,none of the missing buildings low,5.2,15392
+Maldives,20,missing heights,missing buildings within the setback all low,13.99,16965
+Maldives,20,offshore points,buildings seaward of the outline dropped,4.68,15307
+Maldives,20,sampling,"95% interval, 179 cells of 0.1 degree",3.8-7.1,15392
+Lakshadweep,20,main,as reported,6.76,444
+Lakshadweep,20,reference line,legal line 20 m seaward of the outline,0.0,444
+Lakshadweep,20,reference line,legal line 10 m seaward of the outline,1.13,444
+Lakshadweep,20,reference line,legal line 10 m inland of the outline,12.84,444
+Lakshadweep,20,reference line,legal line 20 m inland of the outline,20.95,444
+Lakshadweep,20,nearest wall,distance minus equivalent radius,10.36,444
+Lakshadweep,20,height threshold,low = at or below 0.5 m,20.75,106
+Lakshadweep,20,height threshold,low = at or below 1.5 m,4.04,1411
+Lakshadweep,20,height threshold,low = at or below 2.0 m,2.84,2926
+Lakshadweep,20,missing heights,none of the missing buildings low,6.76,444
+Lakshadweep,20,missing heights,missing buildings within the setback all low,8.81,454
+Lakshadweep,20,offshore points,buildings seaward of the outline dropped,6.76,444
+Lakshadweep,20,sampling,"95% interval, 14 cells of 0.1 degree",1.4-17.7,444
+Seychelles,25,main,as reported,7.95,2440
+Seychelles,25,reference line,legal line 20 m seaward of the outline,0.37,2440
+Seychelles,25,reference line,legal line 10 m seaward of the outline,3.81,2440
+Seychelles,25,reference line,legal line 10 m inland of the outline,12.42,2440
+Seychelles,25,reference line,legal line 20 m inland of the outline,17.17,2440
+Seychelles,25,nearest wall,distance minus equivalent radius,10.82,2440
+Seychelles,25,height threshold,low = at or below 0.5 m,8.78,1641
+Seychelles,25,height threshold,low = at or below 1.5 m,7.4,3380
+Seychelles,25,height threshold,low = at or below 2.0 m,7.64,4489
+Seychelles,25,missing heights,none of the missing buildings low,7.95,2440
+Seychelles,25,missing heights,missing buildings within the setback all low,14.31,2621
+Seychelles,25,offshore points,buildings seaward of the outline dropped,7.91,2439
+Seychelles,25,sampling,"95% interval, 16 cells of 0.1 degree",4.5-13.2,2440
+Fiji,30,main,as reported,13.96,1397
+Fiji,30,reference line,legal line 20 m seaward of the outline,1.65,1397
+Fiji,30,reference line,legal line 10 m seaward of the outline,6.94,1397
+Fiji,30,reference line,legal line 10 m inland of the outline,22.69,1397
+Fiji,30,reference line,legal line 20 m inland of the outline,29.85,1397
+Fiji,30,nearest wall,distance minus equivalent radius,18.47,1397
+Fiji,30,height threshold,low = at or below 0.5 m,13.49,823
+Fiji,30,height threshold,low = at or below 1.5 m,15.2,3013
+Fiji,30,height threshold,low = at or below 2.0 m,12.64,6858
+Fiji,30,missing heights,none of the missing buildings low,13.96,1397
+Fiji,30,missing heights,missing buildings within the setback all low,47.28,2280
+Fiji,30,offshore points,buildings seaward of the outline dropped,13.77,1394
+Fiji,30,sampling,"95% interval, 78 cells of 0.1 degree",9.3-23.6,1397
+Canary Islands,100,main,as reported,84.9,192
+Canary Islands,100,reference line,legal line 20 m seaward of the outline,82.29,192
+Canary Islands,100,reference line,legal line 10 m seaward of the outline,84.38,192
+Canary Islands,100,reference line,legal line 10 m inland of the outline,87.5,192
+Canary Islands,100,reference line,legal line 20 m inland of the outline,89.58,192
+Canary Islands,100,nearest wall,distance minus equivalent radius,86.46,192
+Canary Islands,100,height threshold,low = at or below 0.5 m,86.49,74
+Canary Islands,100,height threshold,low = at or below 1.5 m,85.89,404
+Canary Islands,100,height threshold,low = at or below 2.0 m,86.36,814
+Canary Islands,100,missing heights,none of the missing buildings low,84.9,192
+Canary Islands,100,missing heights,missing buildings within the setback all low,95.32,620
+Canary Islands,100,offshore points,buildings seaward of the outline dropped,84.66,189
+Canary Islands,100,sampling,"95% interval, 38 cells of 0.1 degree",74.2-96.7,192

@@ -1,6 +1,10 @@
 """Folium rebuild of the ecosystem buffer maps, one per island, layering
 whichever of mangroves/coral/WDPA/boundary each island actually has.
 Geometries simplified for display only.
+
+WDPA outlines are left out of the maps by default, because these HTML files are published with the
+dashboard and the WDPA terms of use do not allow public redistribution of the data (see
+DATA_SOURCES_AND_LICENSES.md). Set INCLUDE_WDPA = True only for a private, local copy.
 """
 import os
 import geopandas as gpd
@@ -14,6 +18,7 @@ MANGROVE_COLOR = "#e91e8c"   # pink
 CORAL_COLOR = "#f5e400"      # bright yellow
 WDPA_COLOR = "#38b6e6"       # sky blue outline
 BOUNDARY_COLOR = "#2d8a3e"   # green outline
+INCLUDE_WDPA = False          # never True for files that are pushed or published
 
 # Simplify tolerance in degrees per layer -- display-only, doesn't touch data.
 SIMPLIFY_TOLERANCE = {"mangroves": 0.0001, "coral": 0.0001, "wdpa": 0.0005, "boundary": 0.0003}
@@ -92,15 +97,17 @@ def build_island_map(island):
         gdf = gpd.read_file(os.path.join(DATA_DIR, f"{island}_coral_clean.gpkg"))
         add_layer(m, gdf, CORAL_COLOR, "Coral Reefs", SIMPLIFY_TOLERANCE["coral"])
         counts["coral"] = len(gdf)
-    if "wdpa" in layers:
+    if "wdpa" in layers and INCLUDE_WDPA:
         gdf = gpd.read_file(os.path.join(DATA_DIR, f"{island}_wdpa.gpkg"))
         add_layer(m, gdf, WDPA_COLOR, "Protected Areas (WDPA)", SIMPLIFY_TOLERANCE["wdpa"], fill=False)
         counts["wdpa"] = len(gdf)
 
     legend_rows = "".join(
         f'<span style="color:{LEGEND_TEXT[l][0]};">■</span> {LEGEND_TEXT[l][1]} ({counts[l]})<br>'
-        for l in layers
+        for l in layers if l in counts
     )
+    if "wdpa" in layers and not INCLUDE_WDPA:
+        legend_rows += '<span style="color:gray;">Protected-area outlines (WDPA) are not shown: their terms do not allow redistribution.</span><br>'
     legend_html = f"""
     <div style="position: fixed; bottom: 30px; left: 30px; z-index: 9999;
                 background: white; padding: 12px 16px; border-radius: 8px;

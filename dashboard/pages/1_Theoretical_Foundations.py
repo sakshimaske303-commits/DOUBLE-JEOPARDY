@@ -34,7 +34,9 @@ with col_b:
         st.warning("Diagram not found at outputs/plots/imgg1.png")
     st.markdown(
         f"<p style='text-align:center; color:{PALETTE['text_muted']}; font-size:0.85rem; margin-top:6px;'>"
-        "How sea level rises: thermal expansion of warming water and melting land ice.</p>",
+        "A concept sketch of the two threats, not a result. The \"risk reversal\" panel shows an idea I started with. "
+        "What I found is a near tie between Seychelles and the Maldives at equal weights, with the top island depending on the weighting, "
+        "and I measured reef heat stress, not reef decline or wave energy.</p>",
         unsafe_allow_html=True,
     )
 
@@ -77,9 +79,9 @@ the lagoon. Each zone has its own corals and other species, suited to the waves 
 complex structure is why a healthy reef crest is so good at **breaking up incoming wave energy** before
 the waves reach the shore. In the diagram above, the waves behind a healthy reef look different from the
 smoother waves reaching a bleached reef whose structure has broken down. Long heat stress causes coral
-bleaching, when the coral loses the algae that give it its color and much of its energy. The living
-structure that breaks the waves then breaks down, and the shore behind it loses a natural defense it
-used to have.
+bleaching, when the coral loses the algae that give it its color and much of its energy. If it lasts,
+the living structure that breaks the waves can break down, and the shore behind it loses a natural
+defense. This project measures the heat stress only, not bleaching, reef structure or wave energy.
 """)
 
 st.markdown("---")

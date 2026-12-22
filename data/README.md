@@ -11,19 +11,21 @@ All paths are relative to the repository root. Large rasters (`*.tif`), the full
 | `named_places_by_type.csv` | `scripts/analysis/slr_exposure_analysis.py` | Settlement point breakdown by OSM place type |
 | `population_weighted_exposure.csv` | `scripts/analysis/population_weighted_exposure.py` | Paper Figure 3, compound score |
 | `population_weighted_exposure_by_source.csv` | `scripts/analysis/population_weighted_exposure.py` | Same results for each elevation source (DeltaDTM, Copernicus) |
-| `coral_trend_results.csv` | `scripts/analysis/coral_trend_test.py` | Paper Figure 4, dashboard |
+| `coral_trend_results.csv` | `scripts/analysis/coral_trend_test.py` | Paper Figure 5, dashboard |
 | `compound_vulnerability_scores.csv` | `scripts/analysis/compound_vulnerability_score.py` | Paper ranking, dashboard |
-| `compound_weighting_sweep.csv` | `scripts/analysis/compound_vulnerability_score.py` | Paper Figure 7 (weighting sensitivity) |
+| `compound_weighting_sweep.csv` | `scripts/analysis/compound_vulnerability_score.py` | Paper Figure 8 (weighting sensitivity) |
 | `wdpa_coastal_normalized.csv` | `scripts/processing/wdpa_coastal_buffer.py` | Governance test |
-| `governance_alignment_test.csv` | `scripts/analysis/governance_correlation_test.py` | Paper Figure 6 |
+| `governance_alignment_test.csv` | `scripts/analysis/governance_correlation_test.py` | Paper Figure 7 |
 | `governance_alignment_summary.csv` | `scripts/analysis/governance_correlation_test.py` | Dashboard |
 | `ndbi_land_change.csv` | `scripts/analysis/ndbi_land_change.py` | Encroachment results |
-| `setback_calibration_summary.csv` | `scripts/analysis/setback_calibration.py` | Paper Section 4.8, Figure 9 |
+| `setback_calibration_summary.csv` | `scripts/analysis/setback_calibration.py` | Paper Section 4.8, Figure 9 (statutory widths: Maldives 20 m and Fiji 30 m since December 2026) |
+| `setback_sensitivity.csv` | `scripts/analysis/setback_sensitivity.py` | Paper Section 4.8 sensitivity table: legal line moved, nearest wall, height threshold, missing heights, offshore points, 95% interval |
+| `setback_base_rate.csv` | `scripts/analysis/setback_sensitivity.py` | Low buildings against other buildings within 20 m and the statutory width |
 | `setback_coverage_curve.csv` | `scripts/analysis/setback_calibration.py` | Interactive setback curve |
 | `setback_lowland_coverage.csv` | `scripts/analysis/setback_lowland_coverage.py` | Paper Section 4.8 (low land within each setback width) |
 | `setback_lowland_curve.csv` | `scripts/analysis/setback_lowland_coverage.py` | Share of low land within 10–500 m of the shore |
 | `coastal_policy_scores.csv` | `scripts/analysis/coastal_policy_coding.py` | Paper Section 4.9, Figure 11 |
-| `coastal_policy_timeline_with_regime.csv` | `scripts/analysis/coastal_policy_coding.py` | Timeline with the V-Dem score in the year of each change (Figure 12) |
+| `coastal_policy_timeline_with_regime.csv` | `scripts/analysis/coastal_policy_coding.py` | Timeline with the V-Dem score in the year of each change (no longer used in the paper since December 2026) |
 
 ## Checks
 
